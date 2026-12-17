@@ -602,7 +602,7 @@ function Worksheets({ d: session, set: update, go: navigate, link, weekLink }) {
           </summary>
           <p>
             {
-              "가중치 = 1 + 중점 수 ÷ 영역별 필수 기능 수. 총 24장을 비례 배정한 뒤 소수점 아래 값이 큰 순서로 남은 장을 배분합니다."
+              "가중치 = 1 + 중점 수 ÷ 영역별 필수 기능 수. 중점 기능의 비율이 높은 영역부터 1주차에 배정합니다. 총 24장을 비례 배정한 뒤 소수점 아래 값이 큰 순서로 남은 장을 배분합니다."
             }
           </p>
           {a > 0 && (
@@ -814,4 +814,4 @@ function Worksheets({ d: session, set: update, go: navigate, link, weekLink }) {
     </React.Fragment>
   );
 }
-export { ResultSummary, Worksheets };
+export { ResultSummary, Worksheets, skillLabels };

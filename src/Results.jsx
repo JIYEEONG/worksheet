@@ -9,6 +9,7 @@ import {
 } from "./assessment.jsx";
 import { buildReport } from "./planning.jsx";
 import { ArrowRightIcon } from "./icons.jsx";
+import { ResultOverview } from "./ResultOverview.jsx";
 import { ResultSummary } from "./Worksheets.jsx";
 import { levelLabels, timestamp } from "./session.jsx";
 import { dayLabel } from "./controls.jsx";
@@ -22,9 +23,16 @@ function Results({
 }) {
   const report = buildReport(session),
     [selectedArea, selectArea] = React.useState(
-      domainCodes.indexOf((link || report.recent || "L")[0]),
+      domainCodes.indexOf((link || report.target)[0]),
     );
-  Object.keys(skillNames).filter((x) => session.all || skillCodes.includes(x));
+  const detail = React.useRef(null);
+  function showDomain(index) {
+    selectArea(index);
+    requestAnimationFrame(() => {
+      detail.current?.focus({ preventScroll: true });
+      detail.current?.scrollIntoView({ block: "start" });
+    });
+  }
   const i = report.obs,
     n = skillCodes.filter(
       (x) => evaluateSkill(session, x).need !== null && session.levels[x],
@@ -74,20 +82,14 @@ function Results({
   }
   return (
     <React.Fragment>
-      <div className="nrTitle">
+      <div className="nrTitle results-title">
         <div>
           <small>{"담당자 검토　 /　체험 기록"}</small>
           <h1>{"검사 결과"}</h1>
         </div>
         <button
           className="main"
-          onClick={() =>
-            navigate(
-              "plan",
-              report.area[selectedArea].keys[0] ||
-                skillCodes.find((x) => x[0] === domainCodes[selectedArea]),
-            )
-          }
+          onClick={() => navigate("plan", report.sheets[0].items[0].code, 1)}
         >
           {"학습 계획 "}
           <ArrowRightIcon />
@@ -102,6 +104,15 @@ function Results({
           }
         </div>
       )}
+      <ResultOverview
+        report={report}
+        selected={selectedArea}
+        onSelect={showDomain}
+        navigate={navigate}
+      />
+      <h2 className="detail-anchor" ref={detail} tabIndex={-1}>
+        {domainNames[selectedArea]} 상세 결과
+      </h2>
       <ResultSummary m={report} idx={selectedArea} go={navigate} next={next} />
       <div className="nrReport">
         <section className="nrBox">

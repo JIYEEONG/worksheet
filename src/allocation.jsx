@@ -364,7 +364,7 @@ function $a(C, I = {}, w = activityBank) {
     return {
       error: "근거 확인 필요 " + M.missing.join(", "),
     };
-  const { groups: G, counts: h, error: a } = Gw(C, M);
+  const { groups: G, counts: h, error: a } = scheduleSheets(C, M);
   if (a)
     return {
       error: a,
@@ -432,59 +432,80 @@ function $a(C, I = {}, w = activityBank) {
         counts: h,
       };
 }
-function Gw(C, I) {
-  const w = [],
-    M = I.units.map(() => 0),
-    G = [];
-  for (let a = 1; a <= 12; a++) {
-    const b = [];
-    for (let i = 0; i < 6; i++)
-      for (let n = i + 1; n < 6; n++) {
-        const Y = [i, n],
-          x = I.units.map((V, H) => V - M[H]);
+// Keep the 24-sheet quotas. Introduce each priority domain before repeating it.
+function scheduleSheets(profile, { units, weights }) {
+  const weeks = 12;
+  const used = units.map(() => 0);
+  const pairs = [];
+  const priority = (index) => (used[index] === 0 ? weights[index] - 1 : 0);
+
+  for (let week = 1; week <= weeks; week++) {
+    const remaining = units.map((total, index) => total - used[index]);
+    const candidates = [];
+    for (let i = 0; i < units.length; i++) {
+      for (let j = i + 1; j < units.length; j++) {
+        const pair = [i, j];
+        // Reserve enough distinct future weeks for each remaining sheet.
         if (
-          Y.some((V) => x[V] <= 0) ||
-          x.some((V, H) => V - Number(Y.includes(H)) > 12 - a)
+          pair.some((index) => remaining[index] <= 0) ||
+          remaining.some(
+            (count, index) =>
+              count - Number(pair.includes(index)) > weeks - week,
+          )
         )
           continue;
-        const U = Y.reduce((V, H) => V + a * I.units[H] - 12 * M[H], 0),
-          l = G.filter((V) => V[0] === i && V[1] === n).length,
-          c = Y.filter((V) => {
-            var H;
-            return (H = G.at(-1)) == null ? void 0 : H.includes(V);
-          }).length;
-        b.push([4 * U - 12 * (3 * l + c), x[i] + x[n], i, n]);
+
+        const due = pair.reduce(
+          (sum, index) => sum + week * units[index] - weeks * used[index],
+          0,
+        );
+        const repeats = pairs.filter(
+          (previous) => previous[0] === i && previous[1] === j,
+        ).length;
+        const consecutive = pair.filter((index) =>
+          pairs.at(-1)?.includes(index),
+        ).length;
+        candidates.push({
+          pair,
+          priority: priority(i) + priority(j),
+          balance: 4 * due - 12 * (3 * repeats + consecutive),
+          remaining: remaining[i] + remaining[j],
+        });
       }
-    if ((b.sort((i, n) => n[0] - i[0] || n[1] - i[1]), !b.length))
-      return {
-        error: "주차 조합 확인",
-      };
-    const e = b[0].slice(2);
-    (G.push(e), e.forEach((i) => M[i]++));
+    }
+    candidates.sort(
+      (a, b) =>
+        b.priority - a.priority ||
+        b.balance - a.balance ||
+        b.remaining - a.remaining,
+    );
+    if (!candidates.length) return { error: "주차 조합 확인" };
+    const { pair } = candidates[0];
+    pairs.push(pair);
+    pair.forEach((index) => used[index]++);
   }
-  const h = Object.fromEntries(skillCodes.map((a) => [a, 0]));
-  for (const a of G.flat()) {
-    const b = domainCodes[a],
-      e = skillCodes
-        .filter((i) => i[0] === b)
-        .sort(
-          (i, n) =>
-            h[i] * (1 + C[n].need) - h[n] * (1 + C[i].need) ||
-            C[n].need - C[i].need ||
-            i.localeCompare(n),
-        )
-        .slice(0, 3);
-    (e.forEach((i) => h[i]++),
-      w.push({
-        area: b,
-        codes: e,
-        items: [],
-      }));
-  }
-  return {
-    groups: w,
-    counts: h,
-  };
+
+  const counts = Object.fromEntries(skillCodes.map((code) => [code, 0]));
+  const groups = pairs.flatMap((pair) =>
+    [...pair]
+      .sort((a, b) => weights[b] - weights[a])
+      .map((index) => {
+        const area = domainCodes[index];
+        const codes = skillCodes
+          .filter((code) => code[0] === area)
+          .sort(
+            (a, b) =>
+              counts[a] * (1 + profile[b].need) -
+                counts[b] * (1 + profile[a].need) ||
+              profile[b].need - profile[a].need ||
+              a.localeCompare(b),
+          )
+          .slice(0, 3);
+        codes.forEach((code) => counts[code]++);
+        return { area, codes, items: [] };
+      }),
+  );
+  return { groups, counts };
 }
 export {
   domainCodes,
@@ -502,5 +523,5 @@ export {
   m2,
   _a,
   $a,
-  Gw,
+  scheduleSheets,
 };

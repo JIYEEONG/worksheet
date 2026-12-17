@@ -20,13 +20,13 @@ npm run dev
 | `src/App.jsx`, `src/session.jsx` | 화면 전환, 가상 사례, 브라우저 저장 |
 | `src/Home.jsx`, `src/Test.jsx` | 필수 76문항과 전체 108문항, 회차 준비와 진행 |
 | `src/assessment.jsx`, `src/allocation.jsx`, `src/planning.jsx` | 응답 판정, 영역별 배정, 학습지 구성 |
-| `src/Results.jsx`, `src/Worksheets.jsx` | 결과와 세부 근거, 12주 학습지와 참고 이미지 |
+| `src/Results.jsx`, `src/ResultOverview.jsx`, `src/Worksheets.jsx` | 결과와 세부 근거, 12주 학습지와 참고 이미지 |
 | `src/Journal.jsx`, `src/progress.jsx` | 활동 기록과 학습 추이 |
 | `src/LegacyCases.jsx` | 기존 사례 화면 |
 | `src/data/` | 문항, 활동 원고, 가상 응답, 참고 이미지 경로 |
 | `src/styles.css`, `public/` | 반응형 스타일, 이미지, 글꼴, 외부 라이선스 |
 
-제공된 단일 HTML의 배포 코드를 React JSX와 데이터 파일로 분리했습니다. 원래 개발 프로젝트의 일부 지역 변수 이름은 압축된 상태로 남아 있습니다. 가상 사례의 준비물 고르기는 첨부본과 동일하게 3·6·10·12주에 편성됩니다.
+제공된 단일 HTML의 배포 코드를 React JSX와 데이터 파일로 분리했습니다. 원래 개발 프로젝트의 일부 지역 변수 이름은 압축된 상태로 남아 있습니다. 신규 계획은 영역별 필수 기능 중 중점 기능이 차지하는 비율이 높은 순서로 1주차 두 장을 배정합니다. 시작하지 않은 초안도 새 순서로 열립니다. 학습지 제공 이력이나 활동 기록이 있으면 기존 일정을 유지합니다.
 
 ## 검사와 배포
 

@@ -50,6 +50,19 @@ function createDemo() {
       ));
   return session;
 }
+// Upgrade unused drafts only. Moving an ongoing plan would relabel journal entries.
+function restoreSession() {
+  const session = loadSession();
+  if (
+    !session.snapshot ||
+    Object.values(session.journal ?? {}).some(Boolean) ||
+    Object.keys(session.shown ?? {}).length ||
+    Object.keys(session.taps ?? {}).length
+  )
+    return session;
+  const { sheets } = buildReport({ ...session, snapshot: null });
+  return { ...session, snapshot: { ...session.snapshot, sheets } };
+}
 function App() {
   const [demo, setDemo] = React.useState(false);
   return (
@@ -63,7 +76,9 @@ function App() {
   );
 }
 function Workspace({ demo, change: changeDemo }) {
-  const [session, setSession] = React.useState(demo ? createDemo : loadSession),
+  const [session, setSession] = React.useState(
+      demo ? createDemo : restoreSession,
+    ),
     [page, setPage] = React.useState(demo ? "report" : "home"),
     [dialog, setDialog] = React.useState(""),
     [error, setError] = React.useState(""),

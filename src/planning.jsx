@@ -4,7 +4,7 @@ import {
   skillNames,
   allocateUnits,
   checkProfile,
-  Gw,
+  scheduleSheets,
 } from "./allocation.jsx";
 import {
   questionsByNumber,
@@ -578,7 +578,7 @@ const difficultyLabels = {
   C: "확장",
 };
 function buildReport(C) {
-  var K, W;
+  var K;
   const I = buildProfile(C),
     w = checkProfile(I),
     M = w.missing || [],
@@ -648,7 +648,7 @@ function buildReport(C) {
       (j) => skillCodes.filter((z) => z[0] === j && a[z].need).length,
     ),
     e = M.length ? allocateUnits(b, [3, 3, 3, 3, 3, 4]) : w,
-    { groups: i } = Gw(a, e),
+    { groups: i } = scheduleSheets(a, e),
     n = {},
     Y = i.map(({ area, codes }, L) => {
       const u = n[area] || 0;
@@ -661,6 +661,7 @@ function buildReport(C) {
         }
       );
     }),
+    sheets = C.snapshot?.sheets ?? Y,
     x = [...domainCodes].map((j, z) => {
       const L = G.filter((u) => u.code[0] === j);
       return {
@@ -677,7 +678,7 @@ function buildReport(C) {
     U = G.flatMap((j) => j.seen).sort((j, z) => C.rows[z].end - C.rows[j].end),
     l = (K = questionsByNumber[U[0]]) == null ? void 0 : K.code,
     c =
-      ((W = G.find((j) => j.focus)) == null ? void 0 : W.code) ||
+      sheets.flatMap((sheet) => sheet.items).find((item) => item.need)?.code ||
       skillCodes.find((j) => j === l) ||
       skillCodes.find((j) => j[0] === (l == null ? void 0 : l[0])) ||
       "L1",
@@ -702,7 +703,7 @@ function buildReport(C) {
     lookup: h,
     model: a,
     area: x,
-    sheets: Y,
+    sheets,
     pending: M,
     done: U,
     recent: l,
