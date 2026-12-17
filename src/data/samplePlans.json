@@ -1,0 +1,1110 @@
+[
+  [
+    {
+      "area": "A",
+      "items": [
+        {
+          "id": "A1-A-01",
+          "name": "선택적 주의",
+          "method": "표시",
+          "level": "A"
+        },
+        {
+          "id": "A4-B-01",
+          "name": "주의 전환",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "A2-B-01",
+          "name": "지속적 주의",
+          "method": "말하기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "E",
+      "items": [
+        {
+          "id": "E1-A-01",
+          "name": "계획",
+          "method": "동그라미",
+          "level": "A"
+        },
+        {
+          "id": "E2-B-01",
+          "name": "순서화",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "E3-B-01",
+          "name": "억제",
+          "method": "짚기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "L",
+      "items": [
+        {
+          "id": "L5-A-01",
+          "name": "화용",
+          "method": "말하기",
+          "level": "A"
+        },
+        {
+          "id": "L1-B-01",
+          "name": "지시 이해",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "L2-B-01",
+          "name": "의미 처리",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "M",
+      "items": [
+        {
+          "id": "M2-B-01",
+          "name": "작업기억",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "M4-B-01",
+          "name": "재인",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "M5-B-01",
+          "name": "미래기억",
+          "method": "짚기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "S",
+      "items": [
+        {
+          "id": "S1-C-01",
+          "name": "위치",
+          "method": "표시",
+          "level": "C"
+        },
+        {
+          "id": "S2-B-01",
+          "name": "관계",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "S4-B-01",
+          "name": "구성",
+          "method": "놓기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "O",
+      "items": [
+        {
+          "id": "O1-B-01",
+          "name": "시간 지남력",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "O2-B-01",
+          "name": "장소 지남력",
+          "method": "말하기",
+          "level": "B"
+        },
+        {
+          "id": "O4-B-01",
+          "name": "상황 지남력",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "L",
+      "items": [
+        {
+          "id": "L5-A-02",
+          "name": "화용",
+          "method": "말하기",
+          "level": "A"
+        },
+        {
+          "id": "L1-B-02",
+          "name": "지시 이해",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "L2-B-02",
+          "name": "의미 처리",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "A",
+      "items": [
+        {
+          "id": "A1-A-02",
+          "name": "선택적 주의",
+          "method": "표시",
+          "level": "A"
+        },
+        {
+          "id": "A4-B-02",
+          "name": "주의 전환",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "A2-B-02",
+          "name": "지속적 주의",
+          "method": "말하기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "M",
+      "items": [
+        {
+          "id": "M2-B-02",
+          "name": "작업기억",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "M4-B-02",
+          "name": "재인",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "M5-B-02",
+          "name": "미래기억",
+          "method": "짚기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "E",
+      "items": [
+        {
+          "id": "E4-C-01",
+          "name": "인지적 유연성",
+          "method": "분류",
+          "level": "C"
+        },
+        {
+          "id": "E1-A-02",
+          "name": "계획",
+          "method": "동그라미",
+          "level": "A"
+        },
+        {
+          "id": "E2-B-02",
+          "name": "순서화",
+          "method": "순서 쓰기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "S",
+      "items": [
+        {
+          "id": "S1-C-02",
+          "name": "위치",
+          "method": "표시",
+          "level": "C"
+        },
+        {
+          "id": "S2-B-02",
+          "name": "관계",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "S4-B-02",
+          "name": "구성",
+          "method": "놓기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "A",
+      "items": [
+        {
+          "id": "A1-A-03",
+          "name": "선택적 주의",
+          "method": "표시",
+          "level": "A"
+        },
+        {
+          "id": "A4-B-03",
+          "name": "주의 전환",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "A2-B-03",
+          "name": "지속적 주의",
+          "method": "말하기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "O",
+      "items": [
+        {
+          "id": "O1-B-02",
+          "name": "시간 지남력",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "O2-B-02",
+          "name": "장소 지남력",
+          "method": "말하기",
+          "level": "B"
+        },
+        {
+          "id": "O4-B-02",
+          "name": "상황 지남력",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "E",
+      "items": [
+        {
+          "id": "E3-B-02",
+          "name": "억제",
+          "method": "짚기",
+          "level": "B"
+        },
+        {
+          "id": "E1-A-03",
+          "name": "계획",
+          "method": "동그라미",
+          "level": "A"
+        },
+        {
+          "id": "E2-B-03",
+          "name": "순서화",
+          "method": "순서 쓰기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "M",
+      "items": [
+        {
+          "id": "M2-B-03",
+          "name": "작업기억",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "M4-B-03",
+          "name": "재인",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "M5-B-03",
+          "name": "미래기억",
+          "method": "짚기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "A",
+      "items": [
+        {
+          "id": "A1-A-04",
+          "name": "선택적 주의",
+          "method": "표시",
+          "level": "A"
+        },
+        {
+          "id": "A4-B-04",
+          "name": "주의 전환",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "A2-B-04",
+          "name": "지속적 주의",
+          "method": "말하기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "L",
+      "items": [
+        {
+          "id": "L5-A-03",
+          "name": "화용",
+          "method": "말하기",
+          "level": "A"
+        },
+        {
+          "id": "L1-B-03",
+          "name": "지시 이해",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "L2-B-03",
+          "name": "의미 처리",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "E",
+      "items": [
+        {
+          "id": "E3-B-03",
+          "name": "억제",
+          "method": "짚기",
+          "level": "B"
+        },
+        {
+          "id": "E4-C-02",
+          "name": "인지적 유연성",
+          "method": "분류",
+          "level": "C"
+        },
+        {
+          "id": "E1-A-04",
+          "name": "계획",
+          "method": "동그라미",
+          "level": "A"
+        }
+      ]
+    },
+    {
+      "area": "S",
+      "items": [
+        {
+          "id": "S1-C-03",
+          "name": "위치",
+          "method": "표시",
+          "level": "C"
+        },
+        {
+          "id": "S2-B-03",
+          "name": "관계",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "S4-B-03",
+          "name": "구성",
+          "method": "놓기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "M",
+      "items": [
+        {
+          "id": "M2-B-04",
+          "name": "작업기억",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "M4-B-04",
+          "name": "재인",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "M5-B-04",
+          "name": "미래기억",
+          "method": "짚기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "L",
+      "items": [
+        {
+          "id": "L5-A-04",
+          "name": "화용",
+          "method": "말하기",
+          "level": "A"
+        },
+        {
+          "id": "L1-B-04",
+          "name": "지시 이해",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "L2-B-04",
+          "name": "의미 처리",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "O",
+      "items": [
+        {
+          "id": "O1-B-03",
+          "name": "시간 지남력",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "O2-B-03",
+          "name": "장소 지남력",
+          "method": "말하기",
+          "level": "B"
+        },
+        {
+          "id": "O4-B-03",
+          "name": "상황 지남력",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "A",
+      "items": [
+        {
+          "id": "A1-A-05",
+          "name": "선택적 주의",
+          "method": "표시",
+          "level": "A"
+        },
+        {
+          "id": "A4-B-05",
+          "name": "주의 전환",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "A2-B-05",
+          "name": "지속적 주의",
+          "method": "말하기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "E",
+      "items": [
+        {
+          "id": "E2-B-04",
+          "name": "순서화",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "E3-B-04",
+          "name": "억제",
+          "method": "짚기",
+          "level": "B"
+        },
+        {
+          "id": "E1-A-05",
+          "name": "계획",
+          "method": "동그라미",
+          "level": "A"
+        }
+      ]
+    }
+  ],
+  [
+    {
+      "area": "A",
+      "items": [
+        {
+          "id": "A1-A-01",
+          "name": "선택적 주의",
+          "method": "표시",
+          "level": "A"
+        },
+        {
+          "id": "A4-B-01",
+          "name": "주의 전환",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "A2-B-01",
+          "name": "지속적 주의",
+          "method": "말하기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "E",
+      "items": [
+        {
+          "id": "E1-A-01",
+          "name": "계획",
+          "method": "동그라미",
+          "level": "A"
+        },
+        {
+          "id": "E2-B-01",
+          "name": "순서화",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "E3-B-01",
+          "name": "억제",
+          "method": "짚기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "L",
+      "items": [
+        {
+          "id": "L5-A-01",
+          "name": "화용",
+          "method": "말하기",
+          "level": "A"
+        },
+        {
+          "id": "L1-B-01",
+          "name": "지시 이해",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "L2-B-01",
+          "name": "의미 처리",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "M",
+      "items": [
+        {
+          "id": "M2-B-01",
+          "name": "작업기억",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "M4-B-01",
+          "name": "재인",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "M5-B-01",
+          "name": "미래기억",
+          "method": "짚기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "S",
+      "items": [
+        {
+          "id": "S1-C-01",
+          "name": "위치",
+          "method": "표시",
+          "level": "C"
+        },
+        {
+          "id": "S2-B-01",
+          "name": "관계",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "S4-B-01",
+          "name": "구성",
+          "method": "놓기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "O",
+      "items": [
+        {
+          "id": "O1-B-01",
+          "name": "시간 지남력",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "O2-B-01",
+          "name": "장소 지남력",
+          "method": "말하기",
+          "level": "B"
+        },
+        {
+          "id": "O4-B-01",
+          "name": "상황 지남력",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "L",
+      "items": [
+        {
+          "id": "L5-A-02",
+          "name": "화용",
+          "method": "말하기",
+          "level": "A"
+        },
+        {
+          "id": "L1-B-02",
+          "name": "지시 이해",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "L2-B-02",
+          "name": "의미 처리",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "A",
+      "items": [
+        {
+          "id": "A1-A-02",
+          "name": "선택적 주의",
+          "method": "표시",
+          "level": "A"
+        },
+        {
+          "id": "A4-B-02",
+          "name": "주의 전환",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "A2-B-02",
+          "name": "지속적 주의",
+          "method": "말하기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "M",
+      "items": [
+        {
+          "id": "M2-B-02",
+          "name": "작업기억",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "M4-B-02",
+          "name": "재인",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "M5-B-02",
+          "name": "미래기억",
+          "method": "짚기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "E",
+      "items": [
+        {
+          "id": "E4-C-01",
+          "name": "인지적 유연성",
+          "method": "분류",
+          "level": "C"
+        },
+        {
+          "id": "E1-A-02",
+          "name": "계획",
+          "method": "동그라미",
+          "level": "A"
+        },
+        {
+          "id": "E2-B-02",
+          "name": "순서화",
+          "method": "순서 쓰기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "S",
+      "items": [
+        {
+          "id": "S1-C-02",
+          "name": "위치",
+          "method": "표시",
+          "level": "C"
+        },
+        {
+          "id": "S2-B-02",
+          "name": "관계",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "S4-B-02",
+          "name": "구성",
+          "method": "놓기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "A",
+      "items": [
+        {
+          "id": "A1-A-03",
+          "name": "선택적 주의",
+          "method": "표시",
+          "level": "A"
+        },
+        {
+          "id": "A4-B-03",
+          "name": "주의 전환",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "A2-B-03",
+          "name": "지속적 주의",
+          "method": "말하기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "L",
+      "items": [
+        {
+          "id": "L5-A-03",
+          "name": "화용",
+          "method": "말하기",
+          "level": "A"
+        },
+        {
+          "id": "L1-B-03",
+          "name": "지시 이해",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "L2-B-03",
+          "name": "의미 처리",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "M",
+      "items": [
+        {
+          "id": "M2-B-03",
+          "name": "작업기억",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "M4-B-03",
+          "name": "재인",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "M5-B-03",
+          "name": "미래기억",
+          "method": "짚기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "S",
+      "items": [
+        {
+          "id": "S1-C-03",
+          "name": "위치",
+          "method": "표시",
+          "level": "C"
+        },
+        {
+          "id": "S2-B-03",
+          "name": "관계",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "S4-B-03",
+          "name": "구성",
+          "method": "놓기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "O",
+      "items": [
+        {
+          "id": "O1-B-02",
+          "name": "시간 지남력",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "O2-B-02",
+          "name": "장소 지남력",
+          "method": "말하기",
+          "level": "B"
+        },
+        {
+          "id": "O4-B-02",
+          "name": "상황 지남력",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "M",
+      "items": [
+        {
+          "id": "M2-B-04",
+          "name": "작업기억",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "M4-B-04",
+          "name": "재인",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "M5-B-04",
+          "name": "미래기억",
+          "method": "짚기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "E",
+      "items": [
+        {
+          "id": "E2-B-03",
+          "name": "순서화",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "E3-B-02",
+          "name": "억제",
+          "method": "짚기",
+          "level": "B"
+        },
+        {
+          "id": "E4-C-02",
+          "name": "인지적 유연성",
+          "method": "분류",
+          "level": "C"
+        }
+      ]
+    },
+    {
+      "area": "L",
+      "items": [
+        {
+          "id": "L5-A-04",
+          "name": "화용",
+          "method": "말하기",
+          "level": "A"
+        },
+        {
+          "id": "L1-B-04",
+          "name": "지시 이해",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "L2-B-04",
+          "name": "의미 처리",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "A",
+      "items": [
+        {
+          "id": "A1-B-04",
+          "name": "선택적 주의",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "A2-B-04",
+          "name": "지속적 주의",
+          "method": "말하기",
+          "level": "B"
+        },
+        {
+          "id": "A4-B-04",
+          "name": "주의 전환",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "S",
+      "items": [
+        {
+          "id": "S1-C-04",
+          "name": "위치",
+          "method": "표시",
+          "level": "C"
+        },
+        {
+          "id": "S2-B-04",
+          "name": "관계",
+          "method": "연결",
+          "level": "B"
+        },
+        {
+          "id": "S4-B-04",
+          "name": "구성",
+          "method": "놓기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "E",
+      "items": [
+        {
+          "id": "E2-B-04",
+          "name": "순서화",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "E1-B-03",
+          "name": "계획",
+          "method": "동그라미",
+          "level": "B"
+        },
+        {
+          "id": "E3-B-03",
+          "name": "억제",
+          "method": "짚기",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "O",
+      "items": [
+        {
+          "id": "O1-B-03",
+          "name": "시간 지남력",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "O2-B-03",
+          "name": "장소 지남력",
+          "method": "말하기",
+          "level": "B"
+        },
+        {
+          "id": "O4-B-03",
+          "name": "상황 지남력",
+          "method": "연결",
+          "level": "B"
+        }
+      ]
+    },
+    {
+      "area": "M",
+      "items": [
+        {
+          "id": "M2-B-05",
+          "name": "작업기억",
+          "method": "순서 쓰기",
+          "level": "B"
+        },
+        {
+          "id": "M4-B-05",
+          "name": "재인",
+          "method": "표시",
+          "level": "B"
+        },
+        {
+          "id": "M5-B-05",
+          "name": "미래기억",
+          "method": "짚기",
+          "level": "B"
+        }
+      ]
+    }
+  ]
+]

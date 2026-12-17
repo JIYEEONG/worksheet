@@ -1,0 +1,32 @@
+{
+  "name": "carefor-worksheet",
+  "version": "1.0.0",
+  "description": "케어포 놀이마당 STEP 10 검사 결과 및 맞춤 학습지",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "npm run build && playwright test",
+    "deploy": "npm test && gh-pages -d dist --nojekyll"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JIYEEONG/worksheet.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/JIYEEONG/worksheet/issues"
+  },
+  "homepage": "https://jiyeeong.github.io/worksheet/",
+  "private": true,
+  "dependencies": {
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "gh-pages": "6.3.0",
+    "vite": "8.4.4"
+  }
+}

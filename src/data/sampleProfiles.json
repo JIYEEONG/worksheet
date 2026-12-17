@@ -1,0 +1,481 @@
+[
+  {
+    "L1": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "01",
+        "02",
+        "21",
+        "22"
+      ],
+      "level_ref": "probe-L1-B"
+    },
+    "L2": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "03",
+        "04",
+        "23",
+        "24"
+      ],
+      "level_ref": "probe-L2-B"
+    },
+    "L5": {
+      "need": 1,
+      "level": "A",
+      "confirmed": true,
+      "proof": [
+        "09",
+        "10",
+        "29",
+        "30"
+      ],
+      "level_ref": "probe-L5-A"
+    },
+    "S1": {
+      "need": 0,
+      "level": "C",
+      "confirmed": true,
+      "proof": [
+        "13",
+        "14",
+        "33",
+        "34"
+      ],
+      "level_ref": "probe-S1-C"
+    },
+    "S2": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "15",
+        "16",
+        "35",
+        "36"
+      ],
+      "level_ref": "probe-S2-B"
+    },
+    "S4": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "19",
+        "20",
+        "39",
+        "40"
+      ],
+      "level_ref": "probe-S4-B"
+    },
+    "O1": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "41",
+        "42",
+        "75",
+        "76"
+      ],
+      "level_ref": "probe-O1-B"
+    },
+    "O2": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "43",
+        "44",
+        "77",
+        "78"
+      ],
+      "level_ref": "probe-O2-B"
+    },
+    "O4": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "47",
+        "48",
+        "81",
+        "82"
+      ],
+      "level_ref": "probe-O4-B"
+    },
+    "M2": {
+      "need": 1,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "51",
+        "52",
+        "85",
+        "86"
+      ],
+      "level_ref": "probe-M2-B"
+    },
+    "M4": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "55",
+        "56",
+        "89",
+        "90"
+      ],
+      "level_ref": "probe-M4-B"
+    },
+    "M5": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "57",
+        "58",
+        "91",
+        "92"
+      ],
+      "level_ref": "probe-M5-B"
+    },
+    "A1": {
+      "need": 1,
+      "level": "A",
+      "confirmed": true,
+      "proof": [
+        "59",
+        "60",
+        "93",
+        "94"
+      ],
+      "level_ref": "probe-A1-A"
+    },
+    "A2": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "61",
+        "62",
+        "95",
+        "96"
+      ],
+      "level_ref": "probe-A2-B"
+    },
+    "A4": {
+      "need": 1,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "65",
+        "66",
+        "99",
+        "100"
+      ],
+      "level_ref": "probe-A4-B"
+    },
+    "E1": {
+      "need": 1,
+      "level": "A",
+      "confirmed": true,
+      "proof": [
+        "67",
+        "68",
+        "101",
+        "102"
+      ],
+      "level_ref": "probe-E1-A"
+    },
+    "E2": {
+      "need": 1,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "69",
+        "70",
+        "103",
+        "104"
+      ],
+      "level_ref": "probe-E2-B"
+    },
+    "E3": {
+      "need": 1,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "71",
+        "72",
+        "105",
+        "106"
+      ],
+      "level_ref": "probe-E3-B"
+    },
+    "E4": {
+      "need": 0,
+      "level": "C",
+      "confirmed": true,
+      "proof": [
+        "73",
+        "74",
+        "107",
+        "108"
+      ],
+      "level_ref": "probe-E4-C"
+    }
+  },
+  {
+    "L1": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "01",
+        "02",
+        "21",
+        "22"
+      ],
+      "level_ref": "probe-L1-B",
+      "change_approved": true
+    },
+    "L2": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "03",
+        "04",
+        "23",
+        "24"
+      ],
+      "level_ref": "probe-L2-B",
+      "change_approved": true
+    },
+    "L5": {
+      "need": 1,
+      "level": "A",
+      "confirmed": true,
+      "proof": [
+        "09",
+        "10",
+        "29",
+        "30"
+      ],
+      "level_ref": "probe-L5-A",
+      "change_approved": true
+    },
+    "S1": {
+      "need": 0,
+      "level": "C",
+      "confirmed": true,
+      "proof": [
+        "13",
+        "14",
+        "33",
+        "34"
+      ],
+      "level_ref": "probe-S1-C",
+      "change_approved": true
+    },
+    "S2": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "15",
+        "16",
+        "35",
+        "36"
+      ],
+      "level_ref": "probe-S2-B",
+      "change_approved": true
+    },
+    "S4": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "19",
+        "20",
+        "39",
+        "40"
+      ],
+      "level_ref": "probe-S4-B",
+      "change_approved": true
+    },
+    "O1": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "41",
+        "42",
+        "75",
+        "76"
+      ],
+      "level_ref": "probe-O1-B",
+      "change_approved": true
+    },
+    "O2": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "43",
+        "44",
+        "77",
+        "78"
+      ],
+      "level_ref": "probe-O2-B",
+      "change_approved": true
+    },
+    "O4": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "47",
+        "48",
+        "81",
+        "82"
+      ],
+      "level_ref": "probe-O4-B",
+      "change_approved": true
+    },
+    "M2": {
+      "need": 1,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "51",
+        "52",
+        "85",
+        "86"
+      ],
+      "level_ref": "probe-M2-B",
+      "change_approved": true
+    },
+    "M4": {
+      "need": 1,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "55",
+        "56",
+        "89",
+        "90"
+      ],
+      "level_ref": "probe-M4-B",
+      "change_approved": true
+    },
+    "M5": {
+      "need": 1,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "57",
+        "58",
+        "91",
+        "92"
+      ],
+      "level_ref": "probe-M5-B",
+      "change_approved": true
+    },
+    "A1": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "59",
+        "60",
+        "93",
+        "94"
+      ],
+      "level_ref": "probe-A1-B",
+      "change_approved": true
+    },
+    "A2": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "61",
+        "62",
+        "95",
+        "96"
+      ],
+      "level_ref": "probe-A2-B",
+      "change_approved": true
+    },
+    "A4": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "65",
+        "66",
+        "99",
+        "100"
+      ],
+      "level_ref": "probe-A4-B",
+      "change_approved": true
+    },
+    "E1": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "67",
+        "68",
+        "101",
+        "102"
+      ],
+      "level_ref": "probe-E1-B",
+      "change_approved": true
+    },
+    "E2": {
+      "need": 1,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "69",
+        "70",
+        "103",
+        "104"
+      ],
+      "level_ref": "probe-E2-B",
+      "change_approved": true
+    },
+    "E3": {
+      "need": 0,
+      "level": "B",
+      "confirmed": true,
+      "proof": [
+        "71",
+        "72",
+        "105",
+        "106"
+      ],
+      "level_ref": "probe-E3-B",
+      "change_approved": true
+    },
+    "E4": {
+      "need": 0,
+      "level": "C",
+      "confirmed": true,
+      "proof": [
+        "73",
+        "74",
+        "107",
+        "108"
+      ],
+      "level_ref": "probe-E4-C",
+      "change_approved": true
+    }
+  }
+]
