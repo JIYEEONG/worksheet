@@ -16,6 +16,7 @@ import {
   ClipboardTextIcon,
   LockSimpleIcon,
   PathIcon,
+  PauseIcon,
 } from "./icons.jsx";
 import { logo } from "./pictures.jsx";
 import { Illustration } from "./Illustrations.jsx";
@@ -37,18 +38,19 @@ function Header({ page, go: navigate, example }) {
         </button>
         <nav>
           {[
-            ["home", "인지활동 검사", CirclesThreeIcon],
-            ["report", "검사 결과와 추천 학습", ChartBarIcon],
-            ["plan", "나의 12주 학습", PathIcon],
-            ["log", "나의 학습 기록", ClipboardTextIcon],
-          ].map(([M, G, NavIcon]) => (
+            ["home", "인지활동 검사", CirclesThreeIcon, "검사"],
+            ["report", "검사 결과와 추천 학습", ChartBarIcon, "결과·추천"],
+            ["plan", "나의 12주 학습", PathIcon, "12주 학습"],
+            ["log", "나의 학습 기록", ClipboardTextIcon, "기록"],
+          ].map(([M, G, NavIcon, short]) => (
             <button
               key={M}
               aria-current={page === M ? "page" : void 0}
               onClick={() => navigate(M)}
             >
-              <NavIcon />
-              {G}
+              <NavIcon aria-hidden="true" />
+              <span className="full-name">{G}</span>
+              <span className="compact-name">{short}</span>
             </button>
           ))}
         </nav>
@@ -125,12 +127,20 @@ function Home({
           </strong>
           <h2>{next ? x.name : "기록을 함께 확인해요"}</h2>
           <p>
-            {next
-              ? x.q.length +
-                "문항 중 " +
-                countAnswers(x, session) +
-                "문항 완료　 /　중간에 쉬어도 돼요."
-              : "확인이 필요한 응답과 다음 활동을 살펴보세요."}
+            {next ? (
+              <span className="exam-facts">
+                <span>
+                  <CheckCircleIcon aria-hidden="true" />{" "}
+                  {countAnswers(x, session)} / {x.q.length}문항 완료
+                </span>
+                <span>
+                  <PauseIcon aria-hidden="true" weight="fill" /> 중간에 쉬어도
+                  돼요
+                </span>
+              </span>
+            ) : (
+              "응답과 다음 활동을 확인하세요."
+            )}
           </p>
           <button
             className="main"
@@ -174,8 +184,7 @@ function Home({
           <CaretRightIcon />
         </button>
         <button className="soft" onClick={() => navigate("plan")}>
-          {i ? "12주 계획과 활동지 보기" : "검사 전 활동지 예시 보기"}{" "}
-          <BookOpenIcon />
+          {i ? "12주 계획과 학습지" : "학습지 예시"} <BookOpenIcon />
         </button>
         {session.snapshot && (
           <button className="soft" onClick={() => navigate("log")}>

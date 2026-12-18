@@ -11,6 +11,8 @@ import {
 import {
   ArrowRightIcon,
   CheckIcon,
+  QuestionIcon,
+  UsersThreeIcon,
   PauseIcon,
   SpeakerHighIcon,
 } from "./icons.jsx";
@@ -267,24 +269,24 @@ function Test({ d: session, block, save, leave, finishBlock }) {
     F = Y.grid || "",
     _ = F === "square" || F === "cross",
     SA = b
-      ? "그림을 다시 누르면 선택이 취소돼요."
+      ? "다시 누르면 선택이 취소돼요."
       : Y.speech
-        ? "말씀하신 뒤 아래 버튼을 눌러 주세요."
+        ? "답한 뒤 ‘말했어요’를 누르세요."
         : Y.partition
           ? "한 무리로 묶을 그림 두 장을 고르세요."
           : Y.wait
             ? "약속을 기억하면서 그림을 넘겨 주세요."
             : Y.intro
-              ? "다 보셨으면 아래 버튼을 눌러 주세요."
+              ? "다 본 뒤 ‘준비됐어요’를 누르세요."
               : Y.listen
                 ? "낱말이 끝나면 다음으로 넘어가세요."
                 : Y.order
-                  ? "누른 순서에 따라 번호가 붙어요."
+                  ? "누른 순서대로 번호가 붙어요."
                   : Y.multi
                     ? "해당하는 그림을 모두 골라 주세요."
                     : Y.optional
                       ? "준비되면 다음으로 넘어가세요."
-                      : "그림이나 답을 누르면 바꿀 수 있어요.";
+                      : "다른 답을 누르면 바뀌어요.";
   return (
     <div className="nrTask">
       <header>
@@ -326,7 +328,11 @@ function Test({ d: session, block, save, leave, finishBlock }) {
             </b>
           )}
         </div>
-        {h.help && <div className="nrWarn">{"안내자와 함께하고 있어요."}</div>}
+        {h.help && (
+          <div className="nrWarn">
+            <UsersThreeIcon aria-hidden="true" /> 안내자와 함께 푸는 중
+          </div>
+        )}
         {Y.match && (
           <div className="nrReference">
             <OptionPicture v={Y.match} />
@@ -495,6 +501,7 @@ function Test({ d: session, block, save, leave, finishBlock }) {
           </button>
           {!b && (
             <button disabled={h.help || z} onClick={() => U("help")}>
+              <QuestionIcon aria-hidden="true" />
               {"도움"}
             </button>
           )}

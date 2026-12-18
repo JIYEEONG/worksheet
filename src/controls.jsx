@@ -66,6 +66,22 @@ function speak(C, I) {
     (w.onerror = () => I(false)),
     window.speechSynthesis.speak(w));
 }
+export function IconButton({ icon: Icon, label, ...props }) {
+  return (
+    <button
+      type="button"
+      {...props}
+      aria-label={label}
+      title={label}
+      className={"icon-button " + (props.className ?? "")}
+    >
+      <Icon aria-hidden="true" weight="bold" />
+    </button>
+  );
+}
+export function CloseButton({ onClick }) {
+  return <IconButton icon={XIcon} label="닫기" onClick={onClick} />;
+}
 function Modal({ title, close, children }) {
   const M = React.useRef(null);
   return (
@@ -83,9 +99,7 @@ function Modal({ title, close, children }) {
       >
         <header>
           <h2>{title}</h2>
-          <button aria-label="닫기" onClick={close}>
-            <XIcon />
-          </button>
+          <CloseButton onClick={close} />
         </header>
         {children}
       </dialog>

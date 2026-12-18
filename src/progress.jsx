@@ -1,5 +1,6 @@
 import { PracticeLink } from "./learning/Learning.jsx";
 import React from "react";
+import { HandPalmIcon, CheckIcon } from "./icons.jsx";
 
 import { domainCodes, skillCodes, skillNames } from "./allocation.jsx";
 import { domainNames } from "./assessment.jsx";
@@ -304,13 +305,15 @@ function PracticeSession({ d: session, set: update, active, go: navigate }) {
               ) : (
                 <PracticeItem t={Y} set={update} d={session} />
               )}
-              <p>
-                {c
-                  ? "준비되면 아래 버튼을 눌러 주세요."
-                  : "말하거나 손으로 짚어도 좋아요."}
-              </p>
+              {!c && (
+                <p>
+                  <HandPalmIcon aria-hidden="true" /> 말하거나 손으로 짚어도
+                  좋아요.
+                </p>
+              )}
               {c ? (
                 <button className="main" onClick={() => e(true)}>
+                  <CheckIcon aria-hidden="true" />
                   {"준비됐어요"}
                 </button>
               ) : (

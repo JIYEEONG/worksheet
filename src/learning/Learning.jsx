@@ -1,7 +1,20 @@
 import React, { createContext, useContext, useRef, useState } from "react";
 import { labels as skillNames, schedule } from "./path.js";
-import { speak, stopSpeech } from "../controls.jsx";
-import { BookOpenIcon, ArrowRightIcon } from "../icons.jsx";
+import { speak, stopSpeech, CloseButton } from "../controls.jsx";
+import {
+  BookOpenIcon,
+  PlayIcon,
+  UsersThreeIcon,
+  CheckCircleIcon,
+  FlagIcon,
+  ClockIcon,
+  SpeakerHighIcon,
+  ArrowCounterClockwiseIcon,
+  QuestionIcon,
+  InfoIcon,
+  PauseIcon,
+  CaretRightIcon,
+} from "../icons.jsx";
 import { guidance, guided, recommend, stages } from "./recommend.js";
 import { artwork } from "./Artwork.jsx";
 import "./shapes.css";
@@ -54,22 +67,35 @@ export function PracticeLink(props) {
       <button
         type="button"
         className={props.primary ? "main launch" : "soft launch-small"}
+        aria-label={
+          props.action.includes(skillNames[props.code])
+            ? undefined
+            : props.action +
+              " · " +
+              (props.activity ? props.week + "주차 " : "") +
+              skillNames[props.code]
+        }
         onClick={plan.start}
       >
+        <PlayIcon weight="fill" aria-hidden="true" />
         {props.action}
-        <ArrowRightIcon />
       </button>
     );
   if (props.title)
     return (
-      <button
-        type="button"
-        className="practice-title"
-        onClick={plan.start}
-        aria-label={props.title + " 연습 시작"}
-      >
-        <strong>{props.title}</strong>
-        <ArrowRightIcon />
+      <button type="button" className="practice-title" onClick={plan.start}>
+        <span className="activity-label">
+          <strong>{props.title}</strong>
+          {props.children}
+        </span>
+        <span className="play-label">
+          <PlayIcon weight="fill" aria-hidden="true" />
+          {props.finished
+            ? "다시 연습"
+            : props.last?.status === "다음에 계속"
+              ? "이어하기"
+              : "연습"}
+        </span>
       </button>
     );
   return (
@@ -84,7 +110,11 @@ export function PracticeLink(props) {
         " 시작"
       }
     >
-      <BookOpenIcon />
+      {plan.q ? (
+        <PlayIcon weight="fill" aria-hidden="true" />
+      ) : (
+        <UsersThreeIcon aria-hidden="true" />
+      )}
       {props.short
         ? plan.q
           ? "그림 연습"
@@ -107,33 +137,29 @@ function SkillRow({ result, report, navigate }) {
   const sheet = report.sheets.find((s) =>
     s.items.some((item) => item.code === code),
   );
-  const tag =
+  const [Badge, tag] =
     need === 1
-      ? "더 연습해요"
+      ? [FlagIcon, "우선 연습"]
       : need === 0
-        ? "지금처럼 꾸준히 해요"
+        ? [CheckCircleIcon, "두 번 다 혼자 완료"]
         : result.valid.length
-          ? "한 번 더 확인해요"
-          : "아직 검사 전이에요";
-  const reason =
-    need === 1
-      ? "서로 다른 날 같은 활동에서 두 번 어려움이 있었어요."
-      : need === 0
-        ? "두 번의 검사에서 모두 혼자 해냈어요."
-        : "아직 연습량을 정하기에 기록이 충분하지 않아요.";
+          ? [QuestionIcon, "확인 필요"]
+          : [ClockIcon, "검사 전"];
+  const reason = need === 1 ? "두 날 모두 어려웠어요. " : "";
   const note = !plan.q
-    ? "이 기능의 그림 문항이 없어 진행자 활동으로 연습합니다."
+    ? "진행자와 함께"
     : plan.missing
-      ? stages[plan.assigned] +
-        " 단계에 맞는 그림 문제가 없어 같은 기능의 별도 연습을 안내합니다."
+      ? stages[plan.assigned] + " 단계 문항이 없어 다른 단계로 연습해요."
       : !level
-        ? "단계 확인 전 공통 연습입니다."
+        ? "공통 연습"
         : "";
   return (
     <li data-skill={code}>
       <div>
         <strong>
-          <span className={need === 1 ? "emphasis" : ""}>{tag}</span>
+          <span className={need === 1 ? "emphasis" : ""}>
+            <Badge aria-hidden="true" weight="bold" /> {tag}
+          </span>
           {skillNames[code]}
         </strong>
         <p>
@@ -143,16 +169,21 @@ function SkillRow({ result, report, navigate }) {
       </div>
       <div className="skill-actions">
         <button type="button" className="soft" onClick={plan.start}>
+          {plan.q ? (
+            <PlayIcon aria-hidden="true" weight="fill" />
+          ) : (
+            <UsersThreeIcon aria-hidden="true" />
+          )}
           {plan.q
             ? plan.q.title + " · " + stages[plan.q.level]
             : guided[code][0]}{" "}
-          <ArrowRightIcon />
         </button>
         {sheet && (
           <button
             type="button"
             onClick={() => navigate("plan", code, sheet.week)}
           >
+            <BookOpenIcon aria-hidden="true" />
             {sheet.week}주차 학습지
           </button>
         )}
@@ -174,8 +205,7 @@ export function SkillPractice({ report, index, navigate }) {
     <section className="skill-practice">
       <h3>결과에 맞는 연습</h3>
       <p>
-        같은 기능을 다른 장면에서 연습해요. 연습 기록은 검사 점수에 포함되지
-        않아요.
+        <InfoIcon aria-hidden="true" /> 연습은 검사 점수에 반영되지 않아요.
       </p>
       <ul>
         {ranked.map((r) => (
@@ -197,7 +227,9 @@ export function PracticeHistory() {
   return (
     <section className="nrBox practice-history">
       <h2>화면 연습 기록</h2>
-      <p>최근 순으로 표시합니다. 검사 결과와 별도로 보관합니다.</p>
+      <p>
+        <ClockIcon aria-hidden="true" /> 최근순 · 검사 기록과 별도 보관
+      </p>
       {[...records].reverse().map((r, i) => (
         <div key={r.at + "-" + i}>
           <div>
@@ -262,9 +294,7 @@ function PracticeDialog({ plan, store, close }) {
         <b>
           {current ? "그림 연습" : "진행자와 함께"} · {skillNames[plan.code]}
         </b>
-        <button className="soft" onClick={leave}>
-          닫기
-        </button>
+        <CloseButton onClick={leave} />
       </div>
       <Round
         initialHint={round === 0 ? plan.showHint : current?.assist}
@@ -406,20 +436,23 @@ function Round({
           )}
         </div>
       )}
-      <h2>{title}</h2>
-      {q && !saved && (
-        <button
-          className="soft listen"
-          onClick={() =>
-            speak(
-              memory && !hidden ? "그림과 차례를 기억해 주세요." : q.prompt,
-              (ok) => setAudioError(!ok),
-            )
-          }
-        >
-          문제 듣기
-        </button>
-      )}
+      <div className="prompt-heading">
+        <h2>{title}</h2>
+        {q && !saved && (
+          <button
+            className="soft listen"
+            onClick={() =>
+              speak(
+                memory && !hidden ? "그림과 차례를 기억해 주세요." : q.prompt,
+                (ok) => setAudioError(!ok),
+              )
+            }
+          >
+            <SpeakerHighIcon aria-hidden="true" weight="bold" />
+            문제 듣기
+          </button>
+        )}
+      </div>
       {audioError && (
         <p role="status">이 기기에서 읽어 주기를 사용할 수 없어요.</p>
       )}
@@ -474,6 +507,7 @@ function Round({
                       select(null);
                     }}
                   >
+                    <ArrowCounterClockwiseIcon aria-hidden="true" />
                     그림 다시 보기
                   </button>
                 )}
@@ -482,10 +516,12 @@ function Round({
                   disabled={hint}
                   onClick={() => setHint(true)}
                 >
-                  {hint ? "도움말 사용 중" : "도움말 보기"}
+                  <QuestionIcon aria-hidden="true" />
+                  {hint ? "도움말 사용 중" : "도움말"}
                 </button>
                 <button onClick={() => result("건너뜀", selected)}>
                   건너뛰기
+                  <CaretRightIcon aria-hidden="true" />
                 </button>
               </div>
               <div ref={statusRef} role="status">
@@ -529,19 +565,22 @@ function Round({
           role="status"
         >
           <strong>
+            {saved.status === "건너뜀" || saved.status === "다음에 계속" ? (
+              <PauseIcon aria-hidden="true" />
+            ) : (
+              <CheckCircleIcon weight="fill" aria-hidden="true" />
+            )}{" "}
             {q && selected === q.correct
               ? "맞았어요. " + q.feedback
-              : saved.status + "로 기록했어요."}
+              : saved.status}
           </strong>
-          <p>
-            {saved.status === "건너뜀"
-              ? "건너뛴 활동은 나중에 다시 할 수 있어요."
-              : saved.status === "다음에 계속"
-                ? "이어서 할 수 있도록 저장했어요."
-                : saved.status === "혼자 완료"
-                  ? "혼자 해냈어요. 다른 장면에서도 해 볼까요?"
-                  : "도움과 함께 해냈어요. 단서를 보며 한 번 더 해 볼까요?"}
-          </p>
+          {saved.status === "건너뜀" ? (
+            <p>나중에 다시 할 수 있어요.</p>
+          ) : saved.status === "다음에 계속" ? (
+            <p>이어서 할 수 있도록 저장했어요.</p>
+          ) : (
+            q && <p>{saved.status}</p>
+          )}
           <div className="practice-buttons">
             {upcoming && (
               <PracticeLink

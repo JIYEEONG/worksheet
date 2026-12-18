@@ -238,7 +238,7 @@ function Workspace({ demo, change: changeDemo }) {
                       </option>
                     ))}
                   </select>
-                  <small>사례를 바꾸거나 종료하면 체험 기록이 사라져요.</small>
+                  <small>사례 변경·종료 시 체험 기록이 사라져요.</small>
                   <button onClick={() => changeDemo(false)}>사례 종료</button>
                 </section>
               )}

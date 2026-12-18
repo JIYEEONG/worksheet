@@ -19,7 +19,6 @@
 .nrTop .next button.launch {
   min-height: 48px;
 }
-.nrTop .next svg,
 .nrTop nav button svg {
   display: none;
 }
@@ -98,10 +97,6 @@
   gap: 32px;
   border-radius: 24px;
   margin: 20px 0;
-}
-.nr .try-panel p {
-  margin: 4px 0 14px;
-  color: #37596b;
 }
 .try-panel > div > div {
   gap: 8px;
@@ -259,9 +254,10 @@
   grid-template-columns: 36fr 64fr;
 }
 .nr .domain-bars button {
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto auto 18px;
   gap: 5px 16px;
   font-size: 1rem;
+  column-gap: 10px;
 }
 .nr .score-track {
   grid-column: 1/-1;
@@ -282,17 +278,25 @@
 .nr .week-sheet .practice-title {
   font-size: 1.13rem;
   min-height: 48px;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
 }
 .nr .week-sheet li {
-  padding: 5px 0 10px;
+  padding: 4px 0 10px;
+  align-items: flex-start;
 }
 .nr .week-sheet li small {
-  margin: 0 0 0 6px;
+  margin: 0;
   font-size: 0.94rem;
+  display: block;
+  line-height: 1.25;
 }
 .nr .week-sheet li p {
   margin: 0;
   font-size: 1.04rem;
+  line-height: 1.36;
+  margin-top: 3px;
 }
 .chosen-item {
   background: #fff8e7;
@@ -318,10 +322,10 @@
 }
 .nr .volumes button {
   display: grid;
-  grid-template-columns: 9em 1fr 2em;
+  grid-template-columns: 9em 1fr 2em 20px;
   text-align: left;
   padding: 9px 12px;
-  gap: 12px;
+  gap: 9px;
   border-radius: 10px;
 }
 .volumes button[aria-pressed="true"],
@@ -392,8 +396,9 @@
   justify-content: space-between;
 }
 .nr .week-grid article > div button {
-  padding: 8px 12px;
+  padding: 8px 10px;
   font-size: 1rem;
+  gap: 5px;
 }
 .week-switch {
   margin-bottom: 18px;
@@ -414,10 +419,6 @@
 .completion progress {
   width: 100%;
   accent-color: var(--teal);
-}
-.nr .practice-body .listen {
-  margin: 5px auto;
-  padding: 8px 16px;
 }
 .nr .practice-body h3 {
   font-size: 1.42rem;
@@ -521,10 +522,13 @@ body:has(.paper-preview[open]) {
   display: block;
 }
 .answer-line {
-  color: #5b7084;
+  color: #365875;
   border-bottom: 2px dotted #a0b3c6;
   margin-top: 14px;
   padding: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 .paper footer {
   text-align: center;
@@ -760,16 +764,13 @@ body:has(.paper-preview[open]) {
     height: 23px;
   }
   .nr .volumes button {
-    grid-template-columns: 8.5em 1fr 2em;
+    grid-template-columns: 8.5em 1fr 2em 16px;
     gap: 5px;
     font-size: 0.94rem;
   }
   .week-switch {
     gap: 6px;
     justify-content: space-between;
-  }
-  .nr .week-switch button:not(.launch) {
-    padding: 7px 12px;
   }
   .week-switch .next {
     width: 100%;
@@ -885,10 +886,6 @@ body:has(.paper-preview[open]) {
     display: none;
   }
 }
-.nr .lesson-note {
-  margin-top: 7px;
-  font-size: 0.98rem;
-}
 .nr .generator details {
   padding-bottom: 0;
 }
@@ -927,4 +924,307 @@ body:has(.paper-preview[open]) {
 .nr .completion > div {
   flex: 1;
   min-width: min(100%, 290px);
+}
+
+/* Keep a word next to task icons. Only close and adjacent-week controls stand alone. */
+.nr button.icon-button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--teal);
+}
+.nr button.icon-button svg {
+  font-size: 1.45rem;
+}
+.nr button.icon-button:disabled {
+  color: #697d8d;
+}
+.nr .week-switch select {
+  min-width: 110px;
+  text-align: center;
+}
+.nr .demo-steps,
+.nr .sheet-totals,
+.exam-facts,
+.prompt-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.nr .demo-steps,
+.nr .sheet-totals {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  color: #37526b;
+}
+.nr .demo-steps {
+  margin: 8px 0 16px;
+  gap: 6px;
+  font-size: 1.08rem;
+  font-weight: bold;
+  color: #155654;
+}
+.demo-steps li,
+.sheet-totals li,
+.exam-facts > span,
+.nr .dose b,
+.sheet-link,
+.play-label,
+.nr .skill-practice li strong span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+.demo-steps li + li svg:first-child {
+  color: #578580;
+  font-size: 0.95em;
+  margin-inline: 3px;
+}
+.exam-facts {
+  gap: 6px 20px;
+}
+.exam-facts svg,
+.sheet-totals svg,
+.distribution h2 svg,
+.distribution h3 svg,
+.roadmap h2 svg,
+.plan-head p svg,
+.practice-history p svg,
+.skill-practice p svg {
+  color: var(--teal);
+}
+.nr .sheet-totals {
+  margin-top: 6px;
+  font-size: 1.04rem;
+}
+.sheet-totals svg,
+.exam-facts svg {
+  font-size: 1.23em;
+}
+.nr .week-numbers {
+  display: none;
+}
+.nr .dose b {
+  line-height: 1.6;
+}
+.nr .generator .gen-buttons button {
+  padding-inline: 16px;
+}
+.domain-bars button > svg {
+  grid-row: 1;
+  grid-column: 4;
+  font-size: 1.14rem;
+}
+.nr .week-sheet li > div {
+  flex: 1;
+  min-width: 0;
+}
+.nr .week-sheet .activity-number {
+  margin-top: 12px;
+}
+.nr .week-sheet li small svg {
+  margin-left: 6px;
+}
+.nr .week-sheet > button {
+  min-height: 76px;
+}
+.play-label,
+.sheet-link {
+  flex: none;
+  gap: 4px;
+  color: var(--teal);
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+.play-label {
+  background: #e6f5f1;
+  border-radius: 20px;
+  padding: 6px 10px;
+}
+.nr .practice-title:hover .play-label {
+  background: #c8eae3;
+}
+.nr .distribution > h2,
+.nr .roadmap > h2 {
+  margin-bottom: 16px;
+}
+.nr .dist-body h3 {
+  margin: 6px 0 10px;
+}
+.volumes button svg,
+.choose-week svg {
+  font-size: 1.14rem;
+  color: var(--teal);
+}
+.nr .choose-week > span:first-child {
+  gap: 6px;
+}
+.nr .choose-week > span:first-child small {
+  margin-left: auto;
+}
+.nr .week-grid article > div button svg {
+  font-size: 1.1em;
+}
+.nr .prompt-heading {
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.nr .prompt-heading .listen {
+  margin: 0;
+  font-size: 1.03rem;
+  min-height: 48px;
+  padding: 8px 14px;
+}
+.nr .practice-feedback strong svg {
+  font-size: 1.18em;
+}
+.nr .count-note {
+  margin-top: 8px;
+  border: none;
+  padding: 0;
+}
+.nr .count-note summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 8px 0;
+  min-height: 48px;
+  color: var(--teal);
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1130px) {
+  .nr .week-grid article > div button {
+    padding-inline: 8px;
+  }
+  .nr .week-grid article > div {
+    justify-content: start;
+  }
+}
+@media (max-width: 740px) {
+  .nr .nrHero .exam-facts {
+    gap: 4px;
+  }
+  .nr .week-numbers {
+    display: inline;
+  }
+  .nr .dose {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+  .nr .dose b {
+    margin-bottom: 0;
+  }
+  .nr .sheet-totals {
+    gap: 8px;
+    font-size: 0.96rem;
+  }
+  .nr .sheet-totals li {
+    gap: 4px;
+  }
+  .nr .demo-steps {
+    font-size: 1rem;
+    gap: 4px;
+  }
+  .nr .demo-steps li {
+    gap: 3px;
+  }
+  .nr .demo-steps li + li svg:first-child {
+    margin: 0;
+  }
+  .nr .domain-bars button {
+    column-gap: 6px;
+  }
+
+  .nr .prompt-heading {
+    gap: 5px 10px;
+  }
+  .nr .prompt-heading .listen {
+    padding: 6px 10px;
+    font-size: 1rem;
+  }
+  .nr .week-grid article > div button {
+    flex: auto;
+  }
+}
+@media (max-width: 370px) {
+  .nr .sheet-totals,
+  .nr .demo-steps {
+    font-size: 0.9rem;
+    column-gap: 4px;
+  }
+  .nr .sheet-totals li {
+    gap: 2px;
+  }
+  .nr .week-sheet > button {
+    padding: 9px;
+  }
+  .nr .domain-bars button {
+    column-gap: 4px;
+    font-size: 0.94rem;
+  }
+}
+.nr .week-sheet .activity-label {
+  display: flex;
+  align-items: baseline;
+  gap: 2px 8px;
+  flex-wrap: wrap;
+}
+.nr .week-sheet .activity-label small {
+  font-weight: 400;
+  margin: 0;
+}
+.nr .week-sheet li.priority small {
+  font-weight: 700;
+}
+.nrTop .compact-name {
+  display: none;
+}
+@media (max-width: 740px) {
+  .nrTop .full-name {
+    display: none;
+  }
+  .nrTop .compact-name {
+    display: block;
+  }
+  .nr .nrTop nav button svg {
+    display: block;
+    font-size: 1.4rem;
+  }
+  .nr .nrTop nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 0;
+    font-size: 1rem;
+  }
+  .nr .nrTop nav button[aria-current="page"] svg {
+    color: var(--teal);
+  }
+  .nr .week-switch .icon-button {
+    border-radius: 14px;
+  }
+  .nr .try-panel button {
+    line-height: 1.3;
+  }
+}
+@media (max-width: 370px) {
+  .nr .demo-steps .step-verb {
+    display: none;
+  }
+  .nr .try-panel > div > div {
+    grid-template-columns: 1fr;
+  }
+  .nr .nrTop nav button {
+    font-size: 0.91rem;
+  }
 }

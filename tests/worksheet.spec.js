@@ -317,3 +317,46 @@ test("건너뛴 연습은 다음 활동으로 이동하고, 같은 활동의 반
   await expect(page.locator(".completion h2")).toContainText("1 / 72개");
   await expect(page.locator(".practice-history > div")).toHaveCount(3);
 });
+
+test("아이콘의 동작 이름과 키보드 조작, 문항별 응답 안내", async ({ page }) => {
+  await page.locator(".try-panel button").first().click();
+  const weekly = page.locator(".overview-week");
+  await expect(weekly.locator(".sheet-link")).toHaveCount(2);
+  await expect(weekly.locator(".practice-title .play-label")).toHaveCount(6);
+  await page.locator(".generator .build").click();
+  const trigger = weekly.getByRole("button", { name: /1주차 1장.*미리보기/ });
+  await trigger.press("Enter");
+  const preview = page.getByRole("dialog");
+  await expect(preview.locator(".answer-line")).toHaveText([
+    "고르기",
+    "순서대로 놓기",
+    "말하기",
+  ]);
+  await expect(preview.locator(".answer-key")).toHaveCount(0);
+  await preview.getByLabel("학습지 선택").selectOption("1");
+  await expect(preview.locator(".answer-line")).toHaveText([
+    "고르기",
+    "선으로 잇기",
+    "말하기",
+  ]);
+  await preview
+    .getByRole("button", { name: "닫기", exact: true })
+    .press("Enter");
+  await expect(preview).toHaveCount(0);
+  await page.locator(".nrTop nav button").nth(2).click();
+  const previous = page.getByRole("button", { name: "이전 주", exact: true });
+  const next = page.getByRole("button", { name: "다음 주", exact: true });
+  await expect(previous).toBeDisabled();
+  await next.press("Enter");
+  await expect(page.locator("#week-heading")).toContainText("2주차");
+  await previous.press("Space");
+  await expect(page.locator("#week-heading")).toContainText("1주차");
+  await page.getByLabel("연습 주차").selectOption("12");
+  await expect(next).toBeDisabled();
+  const buttons = page.locator(".icon-button");
+  for (const control of await buttons.all()) {
+    await expect(control).toHaveAccessibleName(/이전 주|다음 주/);
+    const box = await control.boundingBox();
+    expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(48);
+  }
+});

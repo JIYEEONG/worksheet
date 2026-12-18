@@ -1,6 +1,13 @@
 import React, { useState, useRef } from "react";
 import { Generator, Roadmap, NextAction, Distribution } from "./Dashboard.jsx";
 import { WeekActivities } from "../ResultOverview.jsx";
+import { IconButton } from "../controls.jsx";
+import {
+  CaretLeftIcon,
+  CaretRightIcon,
+  CalendarBlankIcon,
+  CheckCircleIcon,
+} from "../icons.jsx";
 import { useLearning } from "./Learning.jsx";
 
 export function StudyPlan({ session, save, navigate, link, initial }) {
@@ -29,18 +36,22 @@ export function StudyPlan({ session, save, navigate, link, initial }) {
         <div>
           <h1>나의 12주 학습{report.pending.length ? " 예시" : ""}</h1>
           <p>
-            {report.pending.length
-              ? "검사와 확인을 마치면 맞춤 연습을 기록할 수 있어요."
-              : "화면 연습 완료 " +
-                path.completed +
-                " / 72개 · 학습지 기록과 따로 세요."}
+            {report.pending.length ? (
+              "검사와 확인을 마치면 맞춤 연습을 기록할 수 있어요."
+            ) : (
+              <>
+                <CheckCircleIcon aria-hidden="true" /> 화면 연습 완료{" "}
+                {path.completed} / 72개
+              </>
+            )}
           </p>
         </div>
         <button
           className="outline"
           onClick={() => document.getElementById("roadmap").scrollIntoView()}
         >
-          12주 전체 보기 ↓
+          <CalendarBlankIcon aria-hidden="true" />
+          12주 전체 보기
         </button>
       </div>
       <Generator
@@ -52,13 +63,13 @@ export function StudyPlan({ session, save, navigate, link, initial }) {
       />
       <section className="panel week-panel" ref={top}>
         <div className="week-switch">
-          <button
+          <IconButton
             className="soft"
+            icon={CaretLeftIcon}
+            label="이전 주"
             disabled={week === 1}
             onClick={() => choose(week - 1)}
-          >
-            이전 주
-          </button>
+          />
           <select
             aria-label="연습 주차"
             value={week}
@@ -70,13 +81,13 @@ export function StudyPlan({ session, save, navigate, link, initial }) {
               </option>
             ))}
           </select>
-          <button
+          <IconButton
             className="soft"
+            icon={CaretRightIcon}
+            label="다음 주"
             disabled={week === 12}
             onClick={() => choose(week + 1)}
-          >
-            다음 주
-          </button>
+          />
           <NextAction item={next} sticky />
         </div>
         <WeekActivities week={week} current={initial === week ? link : ""} />

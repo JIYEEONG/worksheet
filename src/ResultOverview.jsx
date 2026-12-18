@@ -4,7 +4,12 @@ import { areas, levels, labels } from "./learning/path.js";
 import { useLearning } from "./learning/Learning.jsx";
 import { Preview } from "./learning/Preview.jsx";
 
-import { BookOpenIcon, ChartBarIcon } from "./icons.jsx";
+import {
+  BookOpenIcon,
+  ChartBarIcon,
+  CaretRightIcon,
+  CheckCircleIcon,
+} from "./icons.jsx";
 
 import "./overview.css";
 
@@ -12,9 +17,9 @@ function DomainChart({ areas: stats, selected, onSelect }) {
   return (
     <section className="overview-chart" aria-labelledby="domain-heading">
       <h2 id="domain-heading">
-        <ChartBarIcon /> 검사에서 혼자 해낸 활동
+        <ChartBarIcon aria-hidden="true" /> 영역별 검사 결과
       </h2>
-      <p>혼자 답한 문항 중 맞힌 수와 비율</p>
+      <p>맞힌 수 / 혼자 답한 문항 수</p>
       <div className="domain-bars">
         {stats.map(({ a, matched, good, f }, index) => {
           const rate = good ? Math.round((100 * matched) / good) : null;
@@ -42,11 +47,11 @@ function DomainChart({ areas: stats, selected, onSelect }) {
                 {good ? matched + "/" + good : "—"}
               </span>
               <b>{good ? rate + "%" : "집계 전"}</b>
+              <CaretRightIcon aria-hidden="true" />
             </button>
           );
         })}
       </div>
-      <small>영역을 누르면 문항별 결과를 볼 수 있어요.</small>
     </section>
   );
 }
@@ -57,17 +62,13 @@ export function WeekActivities({ week = 1, current = "" }) {
   return (
     <section className="overview-week" aria-labelledby="week-heading">
       <h2 id="week-heading">
-        <BookOpenIcon /> {week}주차 세부 활동{" "}
+        <BookOpenIcon aria-hidden="true" /> {week}주차 세부 활동{" "}
         {report.pending.length ? "예시" : ""}
         <span>
           {path.items.filter((i) => i.week === week && i.finished).length} / 6개
           완료
         </span>
       </h2>
-      <p className="lesson-note">
-        장 제목을 누르면 학습지를 보고, 활동명을 누르면 같은 내용을 다른
-        상황에서 연습해요.
-      </p>
       <div className="week-sheets">
         {report.sheets
           .filter((s) => s.week === week)
@@ -86,7 +87,10 @@ export function WeekActivities({ week = 1, current = "" }) {
                   </small>
                   {title}
                 </span>
-                <BookOpenIcon />
+                <span className="sheet-link">
+                  <BookOpenIcon aria-hidden="true" />
+                  보기
+                </span>
               </button>
               <ol>
                 {path.items
@@ -103,18 +107,27 @@ export function WeekActivities({ week = 1, current = "" }) {
                         {(slot - 1) * 3 + j + 1}
                       </span>
                       <div>
-                        <PracticeLink {...i} title={labels[i.code]} />
-                        <small>
-                          {levels[i.level]}
-                          {i.need && !report.pending.length
-                            ? " · 우선 연습"
-                            : ""}
-                          {i.finished
-                            ? " · 완료"
-                            : i.last
-                              ? " · " + i.last.status
+                        <PracticeLink {...i} title={labels[i.code]}>
+                          <small>
+                            {levels[i.level]}
+                            {i.need && !report.pending.length
+                              ? " · 우선 연습"
                               : ""}
-                        </small>
+                            {i.finished ? (
+                              <>
+                                <CheckCircleIcon
+                                  aria-hidden="true"
+                                  weight="fill"
+                                />{" "}
+                                완료
+                              </>
+                            ) : i.last ? (
+                              " · " + i.last.status
+                            ) : (
+                              ""
+                            )}
+                          </small>
+                        </PracticeLink>
                         <p>{i.prompt}</p>
                       </div>
                     </li>

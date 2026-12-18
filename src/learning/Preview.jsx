@@ -1,9 +1,60 @@
 import React, { useRef, useState } from "react";
+import { CloseButton } from "../controls.jsx";
+import {
+  PencilIcon,
+  HandPalmIcon,
+  CardsIcon,
+  CheckCircleIcon,
+  PathIcon,
+  CirclesThreeIcon,
+} from "../icons.jsx";
 import { areas, labels, levels, weeksFor } from "./path.js";
 import { Illustration, hasIllustration } from "../Illustrations.jsx";
 import { questionsByNumber } from "../assessment.jsx";
 import { useLearning } from "./Learning.jsx";
 
+function SpeechBubble() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width="1em"
+      height="1em"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      <path d="M21 11a9 8 0 0 1-9 8 10 10 0 0 1-4-.8L3 21l1.4-5.6A9 8 0 1 1 21 11Z" />
+      <path d="M8 11h.1m3.9 0h.1m3.9 0h.1" />
+    </svg>
+  );
+}
+const responses = {
+  M1: [CheckCircleIcon, "고르기"],
+  M2: [PathIcon, "선으로 잇기"],
+  M3: [CirclesThreeIcon, "묶기"],
+  M4: [CardsIcon, "순서대로 놓기"],
+  M5: [PencilIcon, "쓰기"],
+  M6: [SpeechBubble, "말하기"],
+};
+function ResponseCue({ item }) {
+  const [Icon, label] =
+    item.code === "M5"
+      ? [HandPalmIcon, "손 들기"]
+      : item.code === "S4"
+        ? [CardsIcon, "카드 놓기"]
+        : item.code === "E4"
+          ? [CirclesThreeIcon, "분류하기"]
+          : (responses[item.method?.split(" ")[0]] ?? [PencilIcon, "답하기"]);
+  return (
+    <div className="answer-line">
+      <Icon aria-hidden="true" />
+      {label}
+    </div>
+  );
+}
 function Picture({ text }) {
   const name = text.replace(/^×\s*/, "");
   return (
@@ -87,7 +138,7 @@ export function Preview({ start, close }) {
             <option value="0">1장</option>
             <option value="1">2장</option>
           </select>
-          <button onClick={close}>닫기</button>
+          <CloseButton onClick={close} />
         </div>
         <div>
           {["학습자용", "진행자용", "담당자용"].map((v, i) => (
@@ -120,9 +171,7 @@ export function Preview({ start, close }) {
               <h3>{i.prompt}</h3>
               {role !== 2 && <Content view={i.view} />}
               {role === 0 ? (
-                <div className="answer-line">
-                  답을 쓰거나 손으로 짚어 보세요.
-                </div>
+                <ResponseCue item={i} />
               ) : role === 1 ? (
                 <div className="answer-key">
                   <p>

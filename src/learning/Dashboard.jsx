@@ -12,7 +12,18 @@ import {
 import { Preview } from "./Preview.jsx";
 import { buildReport } from "../planning.jsx";
 import { guidance, guided } from "./recommend.js";
-import { BookOpenIcon, ArrowRightIcon, CheckCircleIcon } from "../icons.jsx";
+import {
+  BookOpenIcon,
+  CalendarBlankIcon,
+  CardsIcon,
+  CaretRightIcon,
+  ChartBarIcon,
+  CheckCircleIcon,
+  ClipboardTextIcon,
+  InfoIcon,
+  NotePencilIcon,
+  PlayIcon,
+} from "../icons.jsx";
 import { skillCodes } from "../allocation.jsx";
 
 export function DemoPicker({ change }) {
@@ -20,7 +31,22 @@ export function DemoPicker({ change }) {
     <section className="try-panel" id="try">
       <div>
         <h2>맞춤 학습 체험</h2>
-        <p>검사 결과를 선택해 학습지를 만들고 연습해 보세요.</p>
+        <ol className="demo-steps">
+          <li>
+            <ClipboardTextIcon aria-hidden="true" />
+            결과 선택
+          </li>
+          <li>
+            <CaretRightIcon aria-hidden="true" />
+            <BookOpenIcon aria-hidden="true" />
+            학습지<span className="step-verb">만들기</span>
+          </li>
+          <li>
+            <CaretRightIcon aria-hidden="true" />
+            <PlayIcon aria-hidden="true" weight="fill" />
+            연습
+          </li>
+        </ol>
         <div>
           {Object.entries(demos).map(([k, name]) => (
             <button key={k} onClick={() => change(k)}>
@@ -62,11 +88,11 @@ function reason(o, r) {
   const a = r.responses[o.nums[0]],
     b = r.responses[o.nums[2]];
   if (o.code === "E1" && a === "우산 / 우비" && b === "모자 / 양산")
-    return "비를 피할 우산과 우비는 골랐지만 장바구니는 빠졌어요. 다음 날에도 앉을 자리에 쓸 돗자리가 빠졌어요.";
+    return "두 가지 일을 준비할 때 첫날은 장바구니, 다음 날은 돗자리가 빠졌어요.";
   if (o.code === "L1" && a === "점양말" && b === "줄양말")
-    return "‘점이 있는 것 말고’와 ‘줄무늬가 있는 것 말고’라는 두 부탁에서 빼야 할 물건을 골랐어요.";
+    return "두 번 모두 ‘이것 말고’라고 한 물건을 골랐어요.";
   if (o.code === "M4" && a === "단추 / 바늘" && b === "양초 / 호루라기")
-    return "두 번 모두 처음 본 그림 하나와 처음에 없던 그림 하나를 골랐어요.";
+    return "두 번 모두 처음 본 두 그림 중 하나를 다른 그림과 헷갈렸어요.";
   return "서로 다른 두 날에 이 활동이 어려웠어요. " + guidance[o.code];
 }
 
@@ -89,7 +115,7 @@ export function Recommendation({ navigate, next, demo }) {
           {pending
             ? "검사 결과와 추천 학습"
             : focus.length
-              ? "조금 더 연습하면 좋은 부분"
+              ? "먼저 연습할 부분"
               : "지금처럼 꾸준히 해요"}
         </b>
         <h1>
@@ -104,7 +130,7 @@ export function Recommendation({ navigate, next, demo }) {
         <p>
           {pending
             ? next
-              ? "두 날의 검사를 마치면 담당자가 응답과 난이도를 확인해요. 지금은 공통 연습을 해 볼 수 있어요."
+              ? "이틀간 검사한 뒤 담당자가 확인해요. 지금은 공통 연습을 할 수 있어요."
               : "담당자가 응답과 난이도를 확인한 뒤 학습지를 만들 수 있어요."
             : focus.length
               ? reason(r.lookup[first.code], r)
@@ -112,13 +138,17 @@ export function Recommendation({ navigate, next, demo }) {
         </p>
         {!pending && (
           <div className="dose">
-            <b>12주 동안 {weeks.length}회</b> {weeks.join(" · ")}주차에{" "}
-            {labels[first.code]}
+            <b>
+              <CalendarBlankIcon aria-hidden="true" />
+              12주 동안 {weeks.length}회
+            </b>
+            {!focus.length && labels[first.code]}
+            <span className="week-numbers">{weeks.join(" · ")}주차</span>
           </div>
         )}
         {!pending && additional.length > 0 && (
           <p className="extra">
-            함께 연습할 부분　
+            함께 연습　
             {additional
               .slice(0, 2)
               .map((c) => labels[c] + " " + weeksFor(r.sheets, c).length + "회")
@@ -167,7 +197,7 @@ export function Recommendation({ navigate, next, demo }) {
       <div className="start-area">
         <span>
           {pending
-            ? "먼저 해 보는 공통 연습"
+            ? "공통 연습"
             : path.completed === 72
               ? "모든 활동을 마쳤어요"
               : hasStarted
@@ -222,29 +252,42 @@ export function Generator({ session, save, navigate, plan = false, week = 1 }) {
         <div aria-live="polite">
           <h2>
             {ready
-              ? "맞춤 학습지 24장을 만들었어요"
+              ? "맞춤 학습지 완성"
               : r.pending.length
                 ? "학습지 자동 구성 예시"
-                : "내 검사 결과로 학습지 만들기"}
+                : "검사 결과로 만든 학습 계획"}
           </h2>
-          <p>
-            {r.pending.length ? "검사와 담당자 확인 후 만들 수 있어요. " : ""}
-            12주 · 매주 2장 · 총 24장 · 활동 72개
-          </p>
+          {r.pending.length > 0 && <p>검사와 담당자 확인 후 만들 수 있어요.</p>}
+          <ul className="sheet-totals">
+            <li>
+              <CalendarBlankIcon aria-hidden="true" />
+              12주 · 주 2장
+            </li>
+            <li>
+              <CardsIcon aria-hidden="true" />총 24장
+            </li>
+            <li>
+              <NotePencilIcon aria-hidden="true" />
+              활동 72개
+            </li>
+          </ul>
         </div>
         <div className="gen-buttons">
           {ready || r.pending.length ? (
             <button className="soft" onClick={() => show((week - 1) * 2)}>
+              <BookOpenIcon aria-hidden="true" />
               {ready ? "학습지 미리보기" : "예시 미리보기"}
             </button>
           ) : (
             <button className="main build" onClick={create}>
-              학습지 자동으로 만들기 <ArrowRightIcon />
+              <NotePencilIcon aria-hidden="true" />
+              학습지 자동 만들기
             </button>
           )}
           {!plan && (
             <button className="outline" onClick={() => navigate("plan")}>
-              12주 학습 계획 보기
+              <CalendarBlankIcon aria-hidden="true" />
+              12주 계획 보기
             </button>
           )}
         </div>
@@ -257,20 +300,28 @@ export function Generator({ session, save, navigate, plan = false, week = 1 }) {
       )}
       {ready && (
         <details open={expanded} onToggle={(e) => expand(e.currentTarget.open)}>
-          <summary>검사 결과가 어떻게 반영됐나요?</summary>
+          <summary>검사 결과 반영 내역</summary>
           <ol className="steps">
             <li>
-              <b>1　검사 결과 확인</b>필수 활동 {skillCodes.length}가지의
-              이틀간의 응답과 난이도를 확인했어요.
+              <b>
+                <ClipboardTextIcon aria-hidden="true" /> 검사 결과
+              </b>
+              이틀간 필수 활동 {skillCodes.length}가지
+              <br />
+              응답과 난이도 확인
             </li>
             <li>
-              <b>2　{labels[code]}</b>일반 구성　{typical[0]}주차부터{" "}
-              {typical.length}회<br />내 학습지　{personal[0]}주차부터{" "}
-              {personal.length}회
+              <b>
+                <CalendarBlankIcon aria-hidden="true" /> {labels[code]}
+              </b>
+              일반 구성　{typical[0]}주차부터 {typical.length}회<br />내
+              학습지　{personal[0]}주차부터 {personal.length}회
             </li>
             <li>
-              <b>3　학습지 구성 완료</b>매주 서로 다른 두 영역에서 세 활동씩
-              담았어요.
+              <b>
+                <BookOpenIcon aria-hidden="true" /> 매주 활동 6개
+              </b>
+              2개 영역 × 활동 3개씩
             </li>
           </ol>
           <PracticeLink
@@ -297,15 +348,22 @@ export function Distribution({ navigate }) {
   const pending = !!r.pending.length;
   return (
     <section className="distribution panel">
-      <h2>12주 동안 무엇을 얼마나 연습하나요?{pending ? " · 예시" : ""}</h2>
-      <p>
-        막대는 영역별 학습지 수예요. 영역을 누르면 각 활동의 연습 주차를 볼 수
-        있어요.
-      </p>
+      <h2>
+        <ChartBarIcon aria-hidden="true" /> 12주 영역별 학습량
+        {pending ? " · 예시" : ""}
+      </h2>
       <div className="dist-body">
         <div className="volumes">
+          <h3>
+            <CardsIcon aria-hidden="true" /> 학습지 수
+          </h3>
           {r.area.map(({ a, units }) => (
-            <button key={a} aria-pressed={chosen === a} onClick={() => pick(a)}>
+            <button
+              key={a}
+              aria-pressed={chosen === a}
+              aria-controls="area-schedule"
+              onClick={() => pick(a)}
+            >
               <span>{areas[a]}</span>
               <i>
                 <i
@@ -317,12 +375,14 @@ export function Distribution({ navigate }) {
                 />
               </i>
               <b>{units}장</b>
+              <CaretRightIcon aria-hidden="true" />
             </button>
           ))}
         </div>
-        <div className="skill-dose">
+        <div className="skill-dose" id="area-schedule">
           <h3>
-            {areas[chosen]}　·　활동 {cells.length}개
+            <CalendarBlankIcon aria-hidden="true" /> {areas[chosen]} · 활동{" "}
+            {cells.length}개
           </h3>
           {[...new Set(cells.map((i) => i.code))].map((code) => {
             const w = weeksFor(r.sheets, code);
@@ -338,7 +398,11 @@ export function Distribution({ navigate }) {
                   </b>
                   <div>
                     {w.map((n) => (
-                      <button key={n} onClick={() => navigate("plan", code, n)}>
+                      <button
+                        key={n}
+                        aria-label={n + "주차 " + labels[code] + " 보기"}
+                        onClick={() => navigate("plan", code, n)}
+                      >
                         {n}주
                       </button>
                     ))}
@@ -359,11 +423,10 @@ export function Roadmap({ navigate, choose, selected }) {
   const [preview, show] = useState(null);
   return (
     <section className="roadmap" id="roadmap">
-      <h2>주차별 연습 계획{report.pending.length ? " · 예시" : ""}</h2>
-      <p>
-        주차를 누르면 활동 6개를 볼 수 있어요. 완료 횟수는 화면에서 연습한
-        기록이에요.
-      </p>
+      <h2>
+        <CalendarBlankIcon aria-hidden="true" /> 주차별 연습 계획
+        {report.pending.length ? " · 예시" : ""}
+      </h2>
       <div className="week-grid">
         {Array.from({ length: 12 }, (_, j) => {
           const week = j + 1,
@@ -378,14 +441,27 @@ export function Roadmap({ navigate, choose, selected }) {
             <article key={week} className={week === selected ? "chosen" : ""}>
               <button
                 className="choose-week"
+                aria-label={
+                  week +
+                  "주차 활동 6개 보기 · 화면 연습 " +
+                  count +
+                  "개 완료 · " +
+                  report.sheets
+                    .slice(j * 2, j * 2 + 2)
+                    .map((s) => areas[s.area])
+                    .join(", ")
+                }
                 aria-pressed={week === selected}
                 onClick={() =>
                   choose ? choose(week) : navigate("plan", items[0].code, week)
                 }
               >
                 <span>
-                  {week}주차{" "}
+                  {week}주차
                   <small>
+                    {count === 6 && (
+                      <CheckCircleIcon aria-hidden="true" weight="fill" />
+                    )}
                     {count === 6
                       ? "완료"
                       : count || items.some((i) => i.last)
@@ -393,8 +469,10 @@ export function Roadmap({ navigate, choose, selected }) {
                         : report.pending.length
                           ? "예시"
                           : "시작 전"}
-                    　{count}/6
+                    {" · "}
+                    {count}/6
                   </small>
+                  <CaretRightIcon aria-hidden="true" />
                 </span>
                 {report.sheets.slice(j * 2, j * 2 + 2).map((s) => (
                   <span key={s.slot}>
@@ -408,7 +486,13 @@ export function Roadmap({ navigate, choose, selected }) {
                   {...target}
                   action={count === 6 ? "다시 연습" : "연습하기"}
                 />
-                <button onClick={() => show(j * 2)}>미리보기</button>
+                <button
+                  aria-label={week + "주차 학습지 미리보기"}
+                  onClick={() => show(j * 2)}
+                >
+                  <BookOpenIcon aria-hidden="true" />
+                  미리보기
+                </button>
               </div>
             </article>
           );
@@ -449,10 +533,12 @@ export function Progress({ navigate }) {
             );
           })}
         </div>
-        <p>
-          도움을 받아 마친 활동도 포함해요. 같은 활동을 여러 번 해도 한 번만
-          세요.
-        </p>
+        <details className="count-note">
+          <summary>
+            <InfoIcon aria-hidden="true" /> 완료 기준
+          </summary>
+          <p>도움을 받아 끝낸 활동도 포함해요. 같은 활동은 한 번만 세요.</p>
+        </details>
       </div>
       <button className="soft" onClick={() => navigate("plan")}>
         나의 12주 학습
