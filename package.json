@@ -1,7 +1,7 @@
 {
   "name": "carefor-worksheet",
   "version": "1.0.0",
-  "description": "케어포 놀이마당 STEP 10 검사 결과 및 맞춤 학습지",
+  "description": "케어포 놀이마당 STEP 11-10 검사 결과 및 맞춤 학습지",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

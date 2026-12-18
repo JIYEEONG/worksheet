@@ -1,7 +1,9 @@
 import { LearningProvider } from "./learning/Learning.jsx";
 import React from "react";
 
-import { sampleSession } from "./fixtures.jsx";
+import { createDemo, demos } from "./learning/path.js";
+import { StudyPlan } from "./learning/StudyPlan.jsx";
+import "./step11.css";
 import { buildSessions } from "./assessment.jsx";
 import { buildReport } from "./planning.jsx";
 import { ArrowLeftIcon, CheckCircleIcon } from "./icons.jsx";
@@ -13,49 +15,12 @@ import { Header, Home, Setup } from "./Home.jsx";
 import { startQuestion, Test } from "./Test.jsx";
 import { Results } from "./Results.jsx";
 import { Journal } from "./Journal.jsx";
-function createDemo() {
-  const session = {
-      ...newSession(),
-      ...sampleSession,
-      prepared: true,
-      approved: true,
-      practiced: true,
-      journal: {},
-      shown: {},
-    },
-    { sheets, area } = buildReport(session);
-  session.snapshot = {
-    version: 10,
-    kind: "가상 계획",
-    at: "2026-09-15T00:00:00Z",
-    sheets,
-    area,
-  };
-  for (const M of sheets)
-    ((session.shown[M.items[0].id] = new Date(
-      Date.parse("2026-09-16T01:00:00Z") +
-        ((M.week - 1) * 7 + 2 * (M.slot - 1)) * 864e5,
-    ).toISOString()),
-      M.items.forEach(
-        (G, h) =>
-          (session.journal[G.id] =
-            G.code === "E1"
-              ? M.week <= 6
-                ? "도움 후 완료"
-                : "혼자 완료"
-              : h === 2 && M.week % 4 === 0
-                ? "다음에 계속"
-                : (M.week + h) % 4 === 1
-                  ? "도움 후 완료"
-                  : "혼자 완료"),
-      ));
-  return session;
-}
 // Upgrade unused drafts only. Moving an ongoing plan would relabel journal entries.
 function restoreSession() {
   const session = loadSession();
   if (
     !session.snapshot ||
+    session.practice?.some((r) => r.activity) ||
     Object.values(session.journal ?? {}).some(Boolean) ||
     Object.keys(session.shown ?? {}).length ||
     Object.keys(session.taps ?? {}).length
@@ -78,7 +43,7 @@ function App() {
 }
 function Workspace({ demo, change: changeDemo }) {
   const [session, setSession] = React.useState(
-      demo ? createDemo : restoreSession,
+      demo ? () => createDemo(demo) : restoreSession,
     ),
     [page, setPage] = React.useState(demo ? "report" : "home"),
     [dialog, setDialog] = React.useState(""),
@@ -86,7 +51,8 @@ function Workspace({ demo, change: changeDemo }) {
     [lastBlock, setLastBlock] = React.useState(null),
     [week, setWeek] = React.useState(null),
     latest = React.useRef(session),
-    [skill, setSkill] = React.useState(demo ? "E1" : ""),
+    [skill, setSkill] = React.useState(""),
+    report = React.useMemo(() => buildReport(session), [session]),
     blocks = buildSessions(session.all),
     nextBlock = blocks.find((L) => L.q.some((u) => !session.rows[u]));
   function save(L, u) {
@@ -125,6 +91,7 @@ function Workspace({ demo, change: changeDemo }) {
           },
         ]),
       Object.assign(L, {
+        practiceEpoch: $.revision + 1,
         snapshot: null,
         journal: {},
         shown: {},
@@ -164,7 +131,8 @@ function Workspace({ demo, change: changeDemo }) {
   }
   function navigate(L, u = "", $ = null) {
     if (demo && L === "home") {
-      changeDemo(false);
+      if (session.practice?.length || session.snapshot) setDialog("exitDemo");
+      else changeDemo(false);
       return;
     }
     (setWeek($),
@@ -239,39 +207,45 @@ function Workspace({ demo, change: changeDemo }) {
         </div>
       ) : (
         <React.Fragment>
-          <Header page={page} go={navigate} legacy={() => navigate("legacy")} />
-          <LearningProvider session={session} save={save}>
+          <LearningProvider session={session} save={save} report={report}>
+            <Header
+              page={page}
+              go={navigate}
+              example={() => {
+                if (demo) {
+                  document.querySelector(".demo-strip select")?.focus();
+                  window.scrollTo(0, 0);
+                } else {
+                  navigate("home");
+                  requestAnimationFrame(() =>
+                    document.getElementById("try")?.scrollIntoView(),
+                  );
+                }
+              }}
+            />
             <main className="nrMain">
               {demo && (
-                <section className="cpDemo">
-                  <div>
-                    <b>{"가상 사례　/　준비물 고르기"}</b>
-                    <small>{"이 사례의 변경은 종료하면 사라집니다."}</small>
-                  </div>
-                  <button
-                    className="soft"
-                    onClick={() => navigate("report", "E1")}
+                <section className="demo-strip">
+                  <b>맞춤 학습 체험</b>
+                  <select
+                    aria-label="가상 사용자"
+                    value={demo}
+                    onChange={(e) => changeDemo(e.target.value)}
                   >
-                    {"검사 근거"}
-                  </button>
-                  <button
-                    className="soft"
-                    onClick={() => navigate("plan", "E1")}
-                  >
-                    {"맞춤 학습지"}
-                  </button>
-                  <button className="soft" onClick={() => navigate("log")}>
-                    {"학습 추이"}
-                  </button>
-                  <button className="soft" onClick={() => changeDemo(false)}>
-                    {"사례 종료"}
-                  </button>
+                    {Object.entries(demos).map(([k, name]) => (
+                      <option key={k} value={k}>
+                        {k} · {name}
+                      </option>
+                    ))}
+                  </select>
+                  <small>사례를 바꾸거나 종료하면 체험 기록이 사라져요.</small>
+                  <button onClick={() => changeDemo(false)}>사례 종료</button>
                 </section>
               )}
               {page === "home" ? (
                 <Home
                   d={session}
-                  example={() => changeDemo(true)}
+                  example={changeDemo}
                   set={save}
                   go={navigate}
                   blocks={blocks}
@@ -282,6 +256,7 @@ function Workspace({ demo, change: changeDemo }) {
                 />
               ) : page === "report" ? (
                 <Results
+                  demo={demo}
                   d={session}
                   set={save}
                   blocks={blocks}
@@ -290,6 +265,15 @@ function Workspace({ demo, change: changeDemo }) {
                   next={nextBlock}
                 />
               ) : page === "plan" ? (
+                <StudyPlan
+                  key={week + "-" + skill}
+                  session={session}
+                  save={save}
+                  navigate={navigate}
+                  link={skill}
+                  initial={week}
+                />
+              ) : page === "manage" ? (
                 <Worksheets
                   d={session}
                   set={save}
@@ -306,6 +290,19 @@ function Workspace({ demo, change: changeDemo }) {
             </main>
           </LearningProvider>
         </React.Fragment>
+      )}
+      {dialog === "exitDemo" && (
+        <Modal title="체험을 마치고 검사로 갈까요?" close={() => setDialog("")}>
+          <p>이 사례에서 만든 학습지와 연습 기록은 사라집니다.</p>
+          <footer>
+            <button className="soft" onClick={() => setDialog("")}>
+              체험 계속하기
+            </button>
+            <button className="main" onClick={() => changeDemo(false)}>
+              검사로 가기
+            </button>
+          </footer>
+        </Modal>
       )}
       {dialog === "setup" && nextBlock && (
         <Setup

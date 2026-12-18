@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useRef, useState } from "react";
-import { skillNames } from "../allocation.jsx";
+import { labels as skillNames, schedule } from "./path.js";
+import { speak, stopSpeech } from "../controls.jsx";
 import { BookOpenIcon, ArrowRightIcon } from "../icons.jsx";
 import { guidance, guided, recommend, stages } from "./recommend.js";
 import { artwork } from "./Artwork.jsx";
@@ -8,9 +9,10 @@ import "./learning.css";
 
 const Practice = createContext(null);
 
-export function LearningProvider({ session, save, children }) {
+export function LearningProvider({ session, report, save, children }) {
   const [active, open] = useState(null);
   const records = session.practice ?? [];
+  const path = schedule(session, report);
   function store(record) {
     return save(
       { practice: [...records, record] },
@@ -23,23 +25,41 @@ export function LearningProvider({ session, save, children }) {
     );
   }
   return (
-    <Practice.Provider value={{ records, open }}>
+    <Practice.Provider value={{ records, open, path, report }}>
       {children}
       {active && (
-        <PracticeDialog plan={active} store={store} close={() => open(null)} />
+        <PracticeDialog
+          key={active.activity ?? active.code}
+          plan={active}
+          store={store}
+          close={() => open(null)}
+        />
       )}
     </Practice.Provider>
   );
 }
 
-function usePlan({ code, level, outcome, source }) {
-  const { records, open } = useContext(Practice);
-  const plan = recommend(code, level, records, outcome, source);
-  return { ...plan, start: () => open(plan) };
+export function useLearning() {
+  return useContext(Practice);
 }
-
+function usePlan({ code, level, outcome, source, activity, week }) {
+  const { records, open } = useLearning();
+  const plan = recommend(code, level, records, outcome, source, activity);
+  return { ...plan, start: () => open({ ...plan, week }) };
+}
 export function PracticeLink(props) {
   const plan = usePlan(props);
+  if (props.action)
+    return (
+      <button
+        type="button"
+        className={props.primary ? "main launch" : "soft launch-small"}
+        onClick={plan.start}
+      >
+        {props.action}
+        <ArrowRightIcon />
+      </button>
+    );
   if (props.title)
     return (
       <button
@@ -89,18 +109,18 @@ function SkillRow({ result, report, navigate }) {
   );
   const tag =
     need === 1
-      ? "중점"
+      ? "더 연습해요"
       : need === 0
-        ? "유지"
+        ? "지금처럼 꾸준히 해요"
         : result.valid.length
-          ? "재확인"
-          : "미수행";
+          ? "한 번 더 확인해요"
+          : "아직 검사 전이에요";
   const reason =
     need === 1
-      ? "두 날 모두 목표 문항에서 어려움이 반복됐어요."
+      ? "서로 다른 날 같은 활동에서 두 번 어려움이 있었어요."
       : need === 0
-        ? "두 날 모두 목표와 비교 문항을 혼자 해결했어요."
-        : result.mid + ".";
+        ? "두 번의 검사에서 모두 혼자 해냈어요."
+        : "아직 연습량을 정하기에 기록이 충분하지 않아요.";
   const note = !plan.q
     ? "이 기능의 그림 문항이 없어 진행자 활동으로 연습합니다."
     : plan.missing
@@ -172,11 +192,11 @@ export function SkillPractice({ report, index, navigate }) {
 }
 
 export function PracticeHistory() {
-  const { records } = useContext(Practice);
+  const { records, path } = useContext(Practice);
   if (!records.length) return null;
   return (
     <section className="nrBox practice-history">
-      <h2>연결 학습 기록</h2>
+      <h2>화면 연습 기록</h2>
       <p>최근 순으로 표시합니다. 검사 결과와 별도로 보관합니다.</p>
       {[...records].reverse().map((r, i) => (
         <div key={r.at + "-" + i}>
@@ -185,7 +205,8 @@ export function PracticeHistory() {
               {skillNames[r.skill]} · {r.title}
             </strong>
             <p>
-              {new Date(r.at).toLocaleDateString("ko-KR")} · {r.status}
+              {r.source} · {new Date(r.at).toLocaleDateString("ko-KR")} ·{" "}
+              {r.status}
               {r.first !== null && r.answer !== null && r.first !== r.answer
                 ? " · 다시 선택"
                 : ""}
@@ -194,6 +215,7 @@ export function PracticeHistory() {
             </p>
           </div>
           <PracticeLink
+            {...path.items.find((i) => i.activity && i.activity === r.activity)}
             code={r.skill}
             level={r.assignedLevel}
             source="활동 일지"
@@ -215,9 +237,13 @@ function PracticeDialog({ plan, store, close }) {
   React.useEffect(() => {
     const dialog = ref.current;
     dialog.showModal();
-    return () => dialog.close();
+    return () => {
+      stopSpeech();
+      dialog.close();
+    };
   }, []);
   function change(q) {
+    stopSpeech();
     setCurrent(q);
     setRound((i) => i + 1);
     ref.current.scrollTop = 0;
@@ -234,14 +260,15 @@ function PracticeDialog({ plan, store, close }) {
     >
       <div className="practice-top">
         <b>
-          {current ? "백구와 하루" : "진행자와 함께"} · {skillNames[plan.code]}
+          {current ? "그림 연습" : "진행자와 함께"} · {skillNames[plan.code]}
         </b>
         <button className="soft" onClick={leave}>
           닫기
         </button>
       </div>
       <Round
-        initialHint={round === 0 && plan.showHint}
+        initialHint={round === 0 ? plan.showHint : current?.assist}
+        resume={round === 0 ? plan.resume : null}
         suspend={suspend}
         key={round}
         plan={plan}
@@ -262,29 +289,47 @@ function Round({
   close,
   suspend,
   initialHint,
+  resume,
 }) {
-  const { records } = useContext(Practice);
+  const { records, path } = useLearning();
+  const [audioError, setAudioError] = useState(false);
+  const upcoming =
+    plan.activity &&
+    path.items.find(
+      (i) =>
+        i.week === plan.week &&
+        !i.finished &&
+        i.activity !== plan.activity &&
+        !i.last,
+    );
   const memory = q?.code === "M";
   const [hidden, setHidden] = useState(false);
   const [hiddenAt, setHiddenAt] = useState(null);
-  const [reviewed, setReviewed] = useState(false);
+  const [reviewed, setReviewed] = useState(
+    !!(resume?.reviewed || resume?.hiddenAt),
+  );
   const [hint, setHint] = useState(initialHint && !!q);
-  const [first, setFirst] = useState(null);
+  const [first, setFirst] = useState(resume?.first ?? null);
   const [selected, select] = useState(null);
   const [saved, setSaved] = useState(null);
   const [error, setError] = useState(false);
   const statusRef = useRef(null);
   const title = q?.title ?? guided[plan.code][0];
   const next = recommend(plan.code, plan.level, records, null, plan.source);
-  const other = next.choices.find(
-    (item) =>
-      item.id !== q?.id &&
-      (saved?.status === "혼자 완료" || item.level <= q?.level),
-  );
+  const other = next.choices
+    .filter((x) => x.level <= (q?.level ?? 0) + 1)
+    .find(
+      (item) =>
+        item.id !== q?.id &&
+        (saved?.status === "혼자 완료" || item.level <= q?.level),
+    );
   const retry = !!q && !other && saved?.status !== "혼자 완료";
   const follow = retry ? q : other;
   const result = (status, answer = null) => {
+    stopSpeech();
     const record = {
+      activity: plan.activity,
+      outcome: plan.outcome,
       skill: plan.code,
       id: q?.id ?? "guided-" + plan.code,
       version: q?.version ?? 1,
@@ -311,7 +356,9 @@ function Round({
   };
   React.useLayoutEffect(() => {
     suspend.current = () =>
-      saved || first === null || result("다음에 계속", selected);
+      saved ||
+      (!plan.activity && first === null && !hidden && hint === !!initialHint) ||
+      result("다음에 계속", selected);
     return () => {
       suspend.current = null;
     };
@@ -338,6 +385,7 @@ function Round({
       {q && (
         <div className="practice-meta">
           <span>
+            {plan.activity ? plan.source + " · " : ""}
             {q.area} · {stages[q.level]}
             {label}
           </span>
@@ -359,6 +407,22 @@ function Round({
         </div>
       )}
       <h2>{title}</h2>
+      {q && !saved && (
+        <button
+          className="soft listen"
+          onClick={() =>
+            speak(
+              memory && !hidden ? "그림과 차례를 기억해 주세요." : q.prompt,
+              (ok) => setAudioError(!ok),
+            )
+          }
+        >
+          문제 듣기
+        </button>
+      )}
+      {audioError && (
+        <p role="status">이 기기에서 읽어 주기를 사용할 수 없어요.</p>
+      )}
       {q ? (
         <>
           {hint && !saved && (
@@ -374,6 +438,7 @@ function Round({
             <button
               className="main"
               onClick={() => {
+                stopSpeech();
                 setHiddenAt(new Date().toISOString());
                 setHidden(true);
               }}
@@ -419,12 +484,8 @@ function Round({
                 >
                   {hint ? "도움말 사용 중" : "도움말 보기"}
                 </button>
-                <button
-                  onClick={() =>
-                    result(first !== null ? "다음에 계속" : "건너뜀", selected)
-                  }
-                >
-                  나중에 하기
+                <button onClick={() => result("건너뜀", selected)}>
+                  건너뛰기
                 </button>
               </div>
               <div ref={statusRef} role="status">
@@ -472,9 +533,29 @@ function Round({
               ? "맞았어요. " + q.feedback
               : saved.status + "로 기록했어요."}
           </strong>
+          <p>
+            {saved.status === "건너뜀"
+              ? "건너뛴 활동은 나중에 다시 할 수 있어요."
+              : saved.status === "다음에 계속"
+                ? "이어서 할 수 있도록 저장했어요."
+                : saved.status === "혼자 완료"
+                  ? "혼자 해냈어요. 다른 장면에서도 해 볼까요?"
+                  : "도움과 함께 해냈어요. 단서를 보며 한 번 더 해 볼까요?"}
+          </p>
           <div className="practice-buttons">
-            {follow && (
-              <button className="main" onClick={() => change(follow)}>
+            {upcoming && (
+              <PracticeLink
+                {...upcoming}
+                action={"다음 활동 · " + skillNames[upcoming.code]}
+              />
+            )}
+            {follow && saved.status !== "건너뜀" && (
+              <button
+                className="main"
+                onClick={() =>
+                  change({ ...follow, assist: saved.status !== "혼자 완료" })
+                }
+              >
                 {retry ? "다시 풀기" : "다음 연습 · " + follow.title}
               </button>
             )}

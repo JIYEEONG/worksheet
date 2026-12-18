@@ -1,4 +1,6 @@
 import React from "react";
+import { NextAction, DemoPicker } from "./learning/Dashboard.jsx";
+import { useLearning } from "./learning/Learning.jsx";
 
 import { domainCodes, localDate } from "./allocation.jsx";
 import { questionsByNumber, domainNames } from "./assessment.jsx";
@@ -14,7 +16,6 @@ import {
   ClipboardTextIcon,
   LockSimpleIcon,
   PathIcon,
-  UsersThreeIcon,
 } from "./icons.jsx";
 import { logo } from "./pictures.jsx";
 import { Illustration } from "./Illustrations.jsx";
@@ -26,20 +27,20 @@ import {
   ProgressBar,
   dayLabel,
 } from "./controls.jsx";
-function Header({ page, go: navigate, legacy }) {
+function Header({ page, go: navigate, example }) {
   return (
     <header className="nrTop">
       <div>
         <button onClick={() => navigate("home")}>
-          <img src={logo} />
+          <img src={logo} alt="" />
           {"놀이마당"}
         </button>
         <nav>
           {[
-            ["home", "전체 검사", CirclesThreeIcon],
-            ["report", "결과", ChartBarIcon],
-            ["plan", "학습 계획", PathIcon],
-            ["log", "활동 일지", ClipboardTextIcon],
+            ["home", "인지활동 검사", CirclesThreeIcon],
+            ["report", "검사 결과와 추천 학습", ChartBarIcon],
+            ["plan", "나의 12주 학습", PathIcon],
+            ["log", "나의 학습 기록", ClipboardTextIcon],
           ].map(([M, G, NavIcon]) => (
             <button
               key={M}
@@ -51,10 +52,8 @@ function Header({ page, go: navigate, legacy }) {
             </button>
           ))}
         </nav>
-        <button onClick={legacy}>
-          <UsersThreeIcon />
-          {"기존 사례"}
-        </button>
+        {page !== "plan" && page !== "report" && <NextAction compact />}
+        <button onClick={example}>맞춤 학습 체험</button>
       </div>
     </header>
   );
@@ -71,12 +70,24 @@ function Home({
   forget,
   example,
 }) {
+  const { report } = useLearning();
   const i = Object.keys(session.rows).length,
     n = session.all ? 108 : 76,
     Y = blocks.filter((U) => countAnswers(U, session) === U.q.length).length,
     x = next || blocks.at(-1);
   return (
     <React.Fragment>
+      {!report.pending.length && (
+        <section className="panel completion">
+          <div>
+            <h2>오늘의 추천 연습</h2>
+            <button className="soft" onClick={() => navigate("report")}>
+              검사 결과와 추천 학습 보기
+            </button>
+          </div>
+          <NextAction />
+        </section>
+      )}
       <div className="nrTitle">
         <div>
           <small>{"케어포 놀이마당　 /　개별 체험"}</small>
@@ -150,9 +161,10 @@ function Home({
           ))}
         </div>
       </div>
+      <DemoPicker change={example} />
       <div className="cpShort">
-        <button className="soft" onClick={example}>
-          {"가상 사례로 전 과정 보기 "}
+        <button className="soft" onClick={() => navigate("legacy")}>
+          {"기존 사례 보기 "}
           <PathIcon />
         </button>
         <button className="soft" onClick={() => navigate("report")}>

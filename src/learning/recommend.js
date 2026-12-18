@@ -65,7 +65,14 @@ export const guided = {
   ],
 };
 
-export function recommend(code, level, records = [], outcome, source) {
+export function recommend(
+  code,
+  level,
+  records = [],
+  outcome,
+  source,
+  activity,
+) {
   const choices = bank.filter((q) => q.skill === code);
   const recent = records.filter(
     (r) => r.skill === code && r.status !== "건너뜀",
@@ -73,7 +80,7 @@ export function recommend(code, level, records = [], outcome, source) {
   const last = recent.at(-1);
   const assigned = { A: 1, B: 2, C: 3 }[level];
   const needsHelp = outcome === "도움 후 완료" || outcome === "다음에 계속";
-  const retry = last && last.status !== "혼자 완료";
+  const retry = !outcome && last && last.status === "도움 후 완료";
   const wanted = assigned || 1;
   let target = wanted;
   let action = "같은 기능 연습";
@@ -108,7 +115,14 @@ export function recommend(code, level, records = [], outcome, source) {
       recent.findLastIndex((r) => r.id === a.id) -
         recent.findLastIndex((r) => r.id === b.id),
   );
-  const q = choices[0];
+  const previous = records.findLast((r) =>
+    activity ? r.activity === activity : !r.activity && r.skill === code,
+  );
+  const resume =
+    previous?.status === "다음에 계속" && previous.outcome === outcome
+      ? previous
+      : null;
+  const q = choices.find((q) => q.id === resume?.id) ?? choices[0];
   if (q && recent.some((r) => r.id === q.id)) action = "같은 문제 복습";
   if (!q) action = "진행자와 함께 연습";
   const missing = assigned && !choices.some((q) => q.level === assigned);
@@ -121,7 +135,11 @@ export function recommend(code, level, records = [], outcome, source) {
     assigned,
     source,
     outcome,
-    showHint: needsHelp,
+    activity,
+    resume,
+    showHint: resume
+      ? resume.hint || resume.first !== null
+      : needsHelp || retry,
     level,
   };
 }

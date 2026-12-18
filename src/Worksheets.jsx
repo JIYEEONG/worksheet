@@ -518,13 +518,13 @@ function Worksheets({ d: session, set: update, go: navigate, link, weekLink }) {
             {pC(h)}
             {"　 /　24장　 /　72개 활동"}
           </small>
-          <h1>{"12주 맞춤 학습 계획"}</h1>
+          <h1>{"담당자용 학습지 관리"}</h1>
         </div>
         <div className="cpLine">
           <button className="soft" onClick={() => navigate("report", U)}>
             {"검사 결과"}
           </button>
-          {!a && !session.approved ? (
+          {!a && !session.approved && !z ? (
             <button
               className="main"
               onClick={() =>

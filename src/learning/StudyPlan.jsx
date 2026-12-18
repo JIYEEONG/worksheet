@@ -1,0 +1,94 @@
+import React, { useState, useRef } from "react";
+import { Generator, Roadmap, NextAction, Distribution } from "./Dashboard.jsx";
+import { WeekActivities } from "../ResultOverview.jsx";
+import { useLearning } from "./Learning.jsx";
+
+export function StudyPlan({ session, save, navigate, link, initial }) {
+  const { path, report } = useLearning();
+  const [week, setWeek] = useState(
+    initial || path.items.find((i) => i.code === link)?.week || path.next.week,
+  );
+  const top = useRef(null);
+  const items = path.items.filter((i) => i.week === week);
+  const next =
+    items.find(
+      (i) => initial === week && i.code === link && !i.finished && !i.last,
+    ) ??
+    (items.includes(path.next)
+      ? path.next
+      : (items.find((i) => !i.finished && !i.last) ??
+        items.find((i) => !i.finished) ??
+        items[0]));
+  function choose(n) {
+    setWeek(n);
+    top.current.scrollIntoView({ block: "start" });
+  }
+  return (
+    <>
+      <div className="plan-head">
+        <div>
+          <h1>나의 12주 학습{report.pending.length ? " 예시" : ""}</h1>
+          <p>
+            {report.pending.length
+              ? "검사와 확인을 마치면 맞춤 연습을 기록할 수 있어요."
+              : "화면 연습 완료 " +
+                path.completed +
+                " / 72개 · 학습지 기록과 따로 세요."}
+          </p>
+        </div>
+        <button
+          className="outline"
+          onClick={() => document.getElementById("roadmap").scrollIntoView()}
+        >
+          12주 전체 보기 ↓
+        </button>
+      </div>
+      <Generator
+        session={session}
+        save={save}
+        navigate={navigate}
+        plan
+        week={week}
+      />
+      <section className="panel week-panel" ref={top}>
+        <div className="week-switch">
+          <button
+            className="soft"
+            disabled={week === 1}
+            onClick={() => choose(week - 1)}
+          >
+            이전 주
+          </button>
+          <select
+            aria-label="연습 주차"
+            value={week}
+            onChange={(e) => choose(Number(e.target.value))}
+          >
+            {Array.from({ length: 12 }, (_, j) => (
+              <option key={j} value={j + 1}>
+                {j + 1}주차
+              </option>
+            ))}
+          </select>
+          <button
+            className="soft"
+            disabled={week === 12}
+            onClick={() => choose(week + 1)}
+          >
+            다음 주
+          </button>
+          <NextAction item={next} sticky />
+        </div>
+        <WeekActivities week={week} current={initial === week ? link : ""} />
+        <button
+          className="outline"
+          onClick={() => navigate("manage", next.code, week)}
+        >
+          담당자용 · 학습지 제공과 기록
+        </button>
+      </section>
+      <Roadmap navigate={navigate} choose={choose} selected={week} />
+      <Distribution navigate={navigate} />
+    </>
+  );
+}

@@ -73,6 +73,12 @@ const itemImages = {
   ...Object.fromEntries(picnicItems.map(([C, I]) => [I, C])),
 };
 const itemIcons = {
+  색연필: PencilIcon,
+  냄비: CookingPotIcon,
+  우편함: MailboxIcon,
+  잎: LeafIcon,
+  편지: EnvelopeIcon,
+  펜: PencilIcon,
   시계: ClockIcon,
   종: BellIcon,
   열쇠: KeyIcon,
@@ -550,3 +556,8 @@ function Illustration({ n: item, alt = false }) {
   );
 }
 export { Illustration };
+export const hasIllustration = (n) =>
+  ["병", "배", "포도"].includes(n) ||
+  Object.hasOwn(itemImages, n) ||
+  Object.hasOwn(itemIcons, n) ||
+  /컵|그릇|잔/.test(n);
