@@ -1,0 +1,171 @@
+.bg-art .drawn {
+  position: relative;
+  color: #346849;
+  border: 0;
+}
+.bg-art .circle,
+.bg-art .square {
+  border: 3px solid #2e5147;
+  background-color: #fff9d7;
+  color: #234338;
+  transform: scale(0.84);
+}
+.bg-art .circle {
+  border-radius: 50%;
+}
+.bg-art .square {
+  border-radius: 12%;
+}
+.bg-art .striped {
+  background: repeating-linear-gradient(45deg, #fff9d7 0 7px, #446c63 7px 10px);
+}
+.bg-art .dotted {
+  background: radial-gradient(circle, #36584d 17%, #fff9d7 20%) 0 0/16px 16px;
+}
+.bg-art .clear {
+  background: white;
+}
+.bg-art .envelope:before {
+  content: "";
+  position: absolute;
+  inset: 18% 6%;
+  border: 3px solid #70595e;
+  background: linear-gradient(145deg, #ecdcd7 49%, #95767a 50%, #f4e7db 53%);
+  border-radius: 8px;
+}
+.bg-art .envelope.small {
+  transform: scale(0.76);
+}
+.bg-art .basket:before {
+  content: "";
+  position: absolute;
+  inset: 38% 4% 12%;
+  border: 3px solid #8a532e;
+  border-radius: 8px 8px 20px 20px;
+  background: repeating-linear-gradient(90deg, #e4b881 0 8px, #bf894f 8px 10px);
+}
+.bg-art .basket:after {
+  content: "";
+  position: absolute;
+  inset: 12% 21% 47%;
+  border: 4px solid #8a532e;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+}
+.bg-art .kettle:before {
+  content: "";
+  position: absolute;
+  inset: 31% 12% 11% 16%;
+  border: 3px solid #54736b;
+  background: #a6c9b3;
+  border-radius: 20% 35% 35% 40%;
+}
+.bg-art .kettle:after {
+  content: "";
+  position: absolute;
+  inset: 12% 20% 60% 33%;
+  border: 3px solid #54736b;
+  border-radius: 70% 70% 0 0;
+}
+.bg-art .sun:before,
+.bg-art .moon:before {
+  content: "";
+  position: absolute;
+  inset: 17%;
+  border: 3px solid #8e681e;
+  background: #ffda63;
+  border-radius: 50%;
+}
+.bg-art .sun:before {
+  box-shadow: 0 0 0 6px #fff0be;
+}
+.bg-art .moon:before {
+  background: linear-gradient(115deg, #e3e8ff 0 54%, white 55%);
+  border-color: #52617b;
+}
+.bg-art .hospital:before {
+  content: "";
+  position: absolute;
+  inset: 9% 8% 8%;
+  border: 3px solid #647e77;
+  border-radius: 8px;
+  background: #e3f0ed;
+}
+.bg-art .hospital:after {
+  content: "+";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 800 42px Pretendard;
+  color: #9a3f33;
+}
+.bg-art .mailbox:before {
+  content: "";
+  position: absolute;
+  inset: 8% 18% 10%;
+  border: 3px solid #622c27;
+  border-radius: 12px 12px 4px 4px;
+  background: #b5483d;
+}
+.bg-art .mailbox:after {
+  content: "";
+  position: absolute;
+  inset: 38% 29% 49%;
+  background: #fdf3df;
+  border: 2px solid #622c27;
+  border-radius: 3px;
+}
+.bg-art .mailbox:before {
+  content: "";
+  position: absolute;
+  inset: 8% 18% 10%;
+  border: 3px solid #622c27;
+  border-radius: 12px 12px 4px 4px;
+  background: #b5483d;
+}
+.bg-art .mailbox:after {
+  content: "";
+  position: absolute;
+  inset: 38% 29% 49%;
+  background: #fdf3df;
+  border: 2px solid #622c27;
+  border-radius: 3px;
+}
+.bg-art .line:before,
+.bg-art .bend-up:before,
+.bg-art .bend-down:before {
+  content: "";
+  position: absolute;
+  inset: 22% 8% 49%;
+  border-top: 9px solid #305d4d;
+}
+.bg-art .bend-up:before {
+  border-top: 0;
+  border-bottom: 9px solid #305d4d;
+  border-right: 9px solid #305d4d;
+}
+.bg-art .bend-down:before {
+  border-left: 9px solid #305d4d;
+}
+.bg-art .linepick:before {
+  content: "";
+  position: absolute;
+  inset: 13% 9%;
+  background: repeating-linear-gradient(#b9c8bd 0 4px, transparent 4px 19px);
+}
+.bg-art .linepick:after {
+  content: "";
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 13%;
+  height: 7px;
+  background: #2d594a;
+}
+.bg-art .s2:after {
+  top: 36%;
+}
+.bg-art .s3:after {
+  top: 62%;
+}

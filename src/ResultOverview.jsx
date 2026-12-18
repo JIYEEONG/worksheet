@@ -1,3 +1,4 @@
+import { PracticeLink } from "./learning/Learning.jsx";
 import React from "react";
 import { domainCodes } from "./allocation.jsx";
 import { domainNames } from "./assessment.jsx";
@@ -81,7 +82,12 @@ function FirstWeek({ sheets, navigate }) {
                     {(slot - 1) * 3 + index + 1}
                   </span>
                   <div>
-                    <strong>{skillLabels[activity.code]}</strong>
+                    <PracticeLink
+                      code={activity.code}
+                      level={activity.level}
+                      title={skillLabels[activity.code]}
+                      source="1주차 활동"
+                    />
                     <small>
                       {difficultyLabels[activity.level]}
                       {activity.need ? " · 중점" : ""}
@@ -132,6 +138,14 @@ export function ResultOverview({ report, selected, onSelect, navigate }) {
                   ? "검사가 끝나기 전까지는 공통 활동을 예시로 보여 드립니다."
                   : "여섯 영역을 고르게 연습합니다."}
         </span>
+        {focus.length === 1 && (
+          <PracticeLink
+            code={focus[0].code}
+            level={report.lookup[focus[0].code].level}
+            source="검사 결과"
+            short
+          />
+        )}
       </div>
       <div className="overview-grid">
         <DomainChart

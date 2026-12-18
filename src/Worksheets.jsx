@@ -1,3 +1,4 @@
+import { PracticeLink } from "./learning/Learning.jsx";
 import referenceImages from "./data/referenceImages.json";
 import React from "react";
 
@@ -416,6 +417,14 @@ function WorksheetItem({
           <CaretRightIcon />
         </button>
       </details>
+      <div className="worksheet-learning">
+        <PracticeLink
+          code={activity.code}
+          level={activity.level}
+          outcome={record}
+          source={book.week + "주차 " + book.slot + "장"}
+        />
+      </div>
       {log && (
         <label className="cpRecord">
           {"학습 일지　"}

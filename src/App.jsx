@@ -1,3 +1,4 @@
+import { LearningProvider } from "./learning/Learning.jsx";
 import React from "react";
 
 import { sampleSession } from "./fixtures.jsx";
@@ -239,66 +240,71 @@ function Workspace({ demo, change: changeDemo }) {
       ) : (
         <React.Fragment>
           <Header page={page} go={navigate} legacy={() => navigate("legacy")} />
-          <main className="nrMain">
-            {demo && (
-              <section className="cpDemo">
-                <div>
-                  <b>{"가상 사례　/　준비물 고르기"}</b>
-                  <small>{"이 사례의 변경은 종료하면 사라집니다."}</small>
-                </div>
-                <button
-                  className="soft"
-                  onClick={() => navigate("report", "E1")}
-                >
-                  {"검사 근거"}
-                </button>
-                <button className="soft" onClick={() => navigate("plan", "E1")}>
-                  {"맞춤 학습지"}
-                </button>
-                <button className="soft" onClick={() => navigate("log")}>
-                  {"학습 추이"}
-                </button>
-                <button className="soft" onClick={() => changeDemo(false)}>
-                  {"사례 종료"}
-                </button>
-              </section>
-            )}
-            {page === "home" ? (
-              <Home
-                d={session}
-                example={() => changeDemo(true)}
-                set={save}
-                go={navigate}
-                blocks={blocks}
-                next={nextBlock}
-                reset={() => setDialog("reset")}
-                forget={() => setDialog("forget")}
-                ask={() => setDialog("setup")}
-              />
-            ) : page === "report" ? (
-              <Results
-                d={session}
-                set={save}
-                blocks={blocks}
-                go={navigate}
-                link={skill}
-                next={nextBlock}
-              />
-            ) : page === "plan" ? (
-              <Worksheets
-                d={session}
-                set={save}
-                go={navigate}
-                link={skill}
-                weekLink={week}
-              />
-            ) : (
-              <Journal d={session} blocks={blocks} go={navigate} />
-            )}
-            <footer>
-              {"학습 지원용 체험판　 /　개인 정보는 입력하지 마세요."}
-            </footer>
-          </main>
+          <LearningProvider session={session} save={save}>
+            <main className="nrMain">
+              {demo && (
+                <section className="cpDemo">
+                  <div>
+                    <b>{"가상 사례　/　준비물 고르기"}</b>
+                    <small>{"이 사례의 변경은 종료하면 사라집니다."}</small>
+                  </div>
+                  <button
+                    className="soft"
+                    onClick={() => navigate("report", "E1")}
+                  >
+                    {"검사 근거"}
+                  </button>
+                  <button
+                    className="soft"
+                    onClick={() => navigate("plan", "E1")}
+                  >
+                    {"맞춤 학습지"}
+                  </button>
+                  <button className="soft" onClick={() => navigate("log")}>
+                    {"학습 추이"}
+                  </button>
+                  <button className="soft" onClick={() => changeDemo(false)}>
+                    {"사례 종료"}
+                  </button>
+                </section>
+              )}
+              {page === "home" ? (
+                <Home
+                  d={session}
+                  example={() => changeDemo(true)}
+                  set={save}
+                  go={navigate}
+                  blocks={blocks}
+                  next={nextBlock}
+                  reset={() => setDialog("reset")}
+                  forget={() => setDialog("forget")}
+                  ask={() => setDialog("setup")}
+                />
+              ) : page === "report" ? (
+                <Results
+                  d={session}
+                  set={save}
+                  blocks={blocks}
+                  go={navigate}
+                  link={skill}
+                  next={nextBlock}
+                />
+              ) : page === "plan" ? (
+                <Worksheets
+                  d={session}
+                  set={save}
+                  go={navigate}
+                  link={skill}
+                  weekLink={week}
+                />
+              ) : (
+                <Journal d={session} blocks={blocks} go={navigate} />
+              )}
+              <footer>
+                {"학습 지원용 체험판　 /　개인 정보는 입력하지 마세요."}
+              </footer>
+            </main>
+          </LearningProvider>
         </React.Fragment>
       )}
       {dialog === "setup" && nextBlock && (

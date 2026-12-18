@@ -1,0 +1,432 @@
+.nr button.practice-link {
+  display: inline-flex;
+  gap: 8px;
+  background: #e0f2ef;
+  color: #005e5a;
+  font-size: 1rem;
+  padding: 8px 15px;
+  min-height: 44px;
+}
+.nr .priority-summary .practice-link {
+  margin-left: auto;
+  border: 1px solid #badfda;
+  min-height: 40px;
+}
+.nr .worksheet-learning {
+  margin: 14px 0;
+}
+.nr .skill-practice {
+  background: #fff;
+  border: 1px solid #dce7ed;
+  border-radius: 22px;
+  padding: 22px var(--pad);
+  margin: 14px 0 20px;
+}
+.skill-practice ul {
+  padding: 0;
+  margin: 14px 0 0;
+  list-style: none;
+}
+.skill-practice li,
+.practice-history > div {
+  border-top: 1px solid #deeaef;
+  padding: 16px 0;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+.skill-practice li:last-child {
+  padding-bottom: 0;
+}
+.skill-practice li strong span {
+  display: inline-block;
+  margin-right: 10px;
+  color: #00645f;
+  background: #edf7f5;
+  font-size: 0.9rem;
+  border-radius: 7px;
+  padding: 2px 8px;
+}
+.skill-practice li span.emphasis {
+  color: #804408;
+  background: #ffedcc;
+}
+.skill-practice p,
+.nr .practice-history p {
+  margin: 6px 0 0;
+  font-size: 1rem;
+}
+.skill-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  max-width: 52%;
+  justify-content: flex-end;
+}
+.nr .skill-actions button {
+  padding: 9px 14px;
+  border: 1px solid #cee1e1;
+}
+body:has(.linked-practice[open]) {
+  overflow: hidden;
+}
+.nr .linked-practice {
+  color: var(--ink);
+  width: min(94vw, 840px);
+  max-width: 100%;
+  max-height: 94dvh;
+  background: white;
+  border: none;
+  border-radius: 26px;
+  padding: 0;
+  margin: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 16px 70px #021a3c44;
+}
+.linked-practice::backdrop {
+  background: #0f2949aa;
+}
+.practice-top,
+.practice-meta,
+.practice-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.practice-top {
+  padding: 12px 26px;
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  background: #f0f8f6;
+  border-bottom: 1px solid #d7e7e5;
+  color: #035d59;
+}
+.nr .practice-top button {
+  background: white;
+  border: 1px solid #bddad4;
+}
+.practice-body {
+  padding: 20px 28px 24px;
+  text-align: center;
+}
+.practice-meta {
+  color: var(--teal);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.practice-meta select {
+  font-size: 1rem;
+  max-width: 100%;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: white;
+}
+.nr .practice-body h2 {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  line-height: 1.28;
+  margin: 10px 0;
+}
+.nr .practice-body h3 {
+  font-size: clamp(1.23rem, 2.6vw, 1.5rem);
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+.practice-buttons {
+  justify-content: center;
+  margin-top: 14px;
+}
+.nr .practice-body button {
+  font-size: 1.14rem;
+  min-height: 52px;
+}
+.practice-body .practice-feedback {
+  background: #eaf7f2;
+  padding: 16px;
+  color: #075755;
+  border-radius: 16px;
+  margin-top: 15px;
+  font-size: 1.22rem;
+  outline: 0;
+}
+.nr .practice-body .practice-miss {
+  color: #914300;
+  font-weight: bold;
+  margin-top: 10px;
+}
+.guided-practice p {
+  margin: 14px auto;
+  max-width: 32em;
+  font-size: 1.23rem;
+}
+.practice-board {
+  padding: 14px;
+  background: #eef6f4;
+  border-radius: 18px;
+  margin-bottom: 14px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.bg-art .hero {
+  display: block;
+  object-fit: contain;
+  width: 100%;
+  height: clamp(150px, 29vh, 300px);
+  margin: auto;
+}
+.bg-art .tiles,
+.bg-art .track,
+.bg-art .tile,
+.picture-art,
+.bg-art .path {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.bg-art .tile {
+  flex: 1;
+  min-width: 0;
+  max-width: 165px;
+  position: relative;
+  background: #fff;
+  border: 1px solid #bdd9d4;
+  border-radius: 14px;
+  flex-direction: column;
+  padding: 6px;
+  gap: 4px;
+}
+.bg-art .icon,
+.bg-art .drawn {
+  width: clamp(46px, 10vw, 94px);
+  height: clamp(46px, 10vw, 94px);
+  object-fit: contain;
+  display: block;
+  max-width: 100%;
+}
+.bg-art .tiles .tile :is(.icon, .drawn) {
+  width: min(90px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+}
+.bg-art .track .tile :is(.icon, .drawn),
+.bg-art .shelf .tile :is(.icon, .drawn) {
+  max-width: 55px;
+}
+.bg-art .track + .track {
+  margin-top: 7px;
+}
+.bg-art .track .tiles {
+  flex: 1;
+}
+.bg-art .track b {
+  min-width: 4em;
+}
+.bg-art .shelf .tiles {
+  flex-direction: column;
+}
+.bg-art .shelf .tile {
+  flex-direction: row;
+  width: 100%;
+}
+.bg-art .route .tile:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -13px;
+  z-index: 1;
+  color: var(--teal);
+}
+.bg-art .path i {
+  border-top: 7px solid var(--teal);
+  width: 12%;
+}
+.bg-art .path b {
+  border: 2px dashed var(--teal);
+  padding: 12px;
+  border-radius: 8px;
+}
+.bg-art .cross {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #fff1d9;
+  color: #72291e;
+  font-size: 2.2rem;
+  border-radius: 50%;
+  line-height: 1;
+  padding: 0 6px;
+}
+.bg-art .cells {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.bg-art .cells > div,
+.bg-art .schedule p {
+  background: white;
+  border: 1px solid #bed7d2;
+  border-radius: 8px;
+  padding: 8px;
+}
+.bg-art .cells strong {
+  display: block;
+  font-size: 1.55rem;
+}
+.bg-art .reference {
+  outline: 3px solid #127866;
+  outline-offset: -3px;
+  background: #d2f3e1;
+}
+.practice-options {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 12px;
+}
+.nr .picture-choice {
+  background: white;
+  display: flex;
+  flex-direction: column;
+  border-radius: 17px;
+  border: 2px solid #91b7bc;
+  padding: 12px 6px;
+  font-size: 1.3rem;
+  min-width: 0;
+}
+.nr .picture-choice[aria-pressed="true"] {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: #e6f7f2;
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+.picture-art {
+  gap: 4px;
+  max-width: 100%;
+}
+.picture-art:empty {
+  display: none;
+}
+.picture-art:has(> :nth-child(2)) :is(.icon, .drawn) {
+  width: clamp(35px, 6vw, 68px);
+  height: auto;
+  aspect-ratio: 1;
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  .skill-practice li,
+  .practice-history > div {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .skill-actions {
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 640px) {
+  .nr .priority-summary .practice-link {
+    margin: 0;
+    padding: 5px 10px;
+    font-size: 0.92rem;
+  }
+  .nr .linked-practice {
+    border-radius: 16px;
+    width: 96vw;
+    max-height: 96dvh;
+  }
+  .practice-body,
+  .practice-top {
+    padding: 12px;
+  }
+  .nr .practice-top button {
+    padding: 6px 13px;
+  }
+  .practice-board {
+    padding: 9px;
+    font-size: 1rem;
+  }
+  .bg-art .tile {
+    padding: 4px 2px;
+    font-size: 0.95rem;
+  }
+  .bg-art .tiles,
+  .bg-art .track,
+  .bg-art .path {
+    gap: 5px;
+  }
+  .bg-art .track b {
+    min-width: 3em;
+    font-size: 0.9rem;
+  }
+  .bg-art .route .tile:not(:last-child)::after {
+    right: -9px;
+  }
+  .bg-art .path b {
+    padding: 6px;
+  }
+  .bg-art .cells > div {
+    padding: 3px;
+  }
+  .bg-art .cross {
+    font-size: 1.45rem;
+    padding: 0 4px;
+  }
+  .practice-options {
+    grid-template-columns: 1fr;
+    grid-auto-flow: row;
+    gap: 7px;
+  }
+  .nr .picture-choice {
+    flex-direction: row;
+    padding: 8px;
+    font-size: 1.1rem;
+  }
+  .nr .practice-buttons button {
+    font-size: 1rem;
+    padding: 9px 13px;
+  }
+  .picture-art {
+    flex: none;
+  }
+  .practice-meta {
+    font-size: 0.9rem;
+    gap: 4px;
+  }
+  .practice-meta select {
+    font-size: 0.94rem;
+    padding: 5px 9px;
+  }
+}
+.nr .week-sheet .practice-title {
+  display: inline-flex;
+  color: #006c68;
+  border: none;
+  border-radius: 6px;
+  padding: 3px 0;
+  gap: 5px;
+  font-size: 1.05rem;
+  text-align: left;
+  min-height: 36px;
+}
+.nr .week-sheet .practice-title:hover {
+  text-decoration: underline;
+}
+.nr .practice-title svg {
+  font-size: 1em;
+}
+.nr .week-sheet li {
+  padding-block: 8px;
+}
+.nr .practice-hint {
+  background: #fff6e2;
+  color: #744008;
+  border-radius: 12px;
+  padding: 10px;
+  margin: 10px 0;
+}

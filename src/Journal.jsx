@@ -1,3 +1,4 @@
+import { PracticeHistory, PracticeLink } from "./learning/Learning.jsx";
 import React from "react";
 
 import { questionsByNumber } from "./assessment.jsx";
@@ -31,6 +32,7 @@ function Journal({ d: session, blocks, go: navigate }) {
         </button>
       </div>
       <ProgressReport d={session} go={navigate} />
+      <PracticeHistory />
       {session.snapshot && (
         <section className="nrBox">
           <h2>
@@ -63,7 +65,14 @@ function Journal({ d: session, blocks, go: navigate }) {
                       {"　"}
                       {levelLabels[h.level]}
                       {"　/　"}
-                      {session.journal[h.id]}
+                      {session.journal[h.id]}{" "}
+                      <PracticeLink
+                        code={h.code}
+                        level={h.level}
+                        outcome={session.journal[h.id]}
+                        source={G.week + "주차 " + G.slot + "장"}
+                        short
+                      />
                     </p>
                   ))}
               </div>

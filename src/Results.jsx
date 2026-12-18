@@ -1,3 +1,4 @@
+import { SkillPractice } from "./learning/Learning.jsx";
 import React from "react";
 
 import { domainCodes, skillCodes, skillNames } from "./allocation.jsx";
@@ -113,6 +114,7 @@ function Results({
       <h2 className="detail-anchor" ref={detail} tabIndex={-1}>
         {domainNames[selectedArea]} 상세 결과
       </h2>
+      <SkillPractice report={report} index={selectedArea} navigate={navigate} />
       <ResultSummary m={report} idx={selectedArea} go={navigate} next={next} />
       <div className="nrReport">
         <section className="nrBox">

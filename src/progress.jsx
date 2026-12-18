@@ -1,3 +1,4 @@
+import { PracticeLink } from "./learning/Learning.jsx";
 import React from "react";
 
 import { domainCodes, skillCodes, skillNames } from "./allocation.jsx";
@@ -144,6 +145,12 @@ function ProgressReport({ d: session, go: navigate }) {
           }
         </small>
       </p>
+      <PracticeLink
+        code={G}
+        level={a[0]?.level}
+        outcome={a.findLast((item) => item.result)?.result}
+        source="학습 추이"
+      />
       <div className="cpSequence">
         {a.map((c) => (
           <button key={c.id} onClick={() => navigate("plan", G, c.week)}>
