@@ -72,7 +72,7 @@ const pC = (C) =>
     : "구성 예시";
 const Mt = (C, I) =>
   C.sheets.filter((w) => w.items.some((M) => M.code === I)).map((w) => w.week);
-function ResultSummary({ m: report, idx: index, go: navigate, next }) {
+function ResultSummary({ m: report, idx: index }) {
   var i;
   const G = report.area[index],
     h =
@@ -85,7 +85,6 @@ function ResultSummary({ m: report, idx: index, go: navigate, next }) {
         : i.code) ||
       skillCodes.find((n) => n[0] === G.a),
     a = report.lookup[h],
-    b = Mt(report, h),
     e = a.seen
       .filter((n) => !report.sim.includes(n))
       .map((n) => ({
@@ -151,53 +150,6 @@ function ResultSummary({ m: report, idx: index, go: navigate, next }) {
               </div>
             ))}
           </div>
-        )}
-        <p>
-          {G.keys.length
-            ? "중점 연습은 " +
-              G.keys.map((n) => skillLabels[n]).join(", ") +
-              "입니다."
-            : G.seen
-              ? "현재 중점으로 배정한 기능은 없습니다."
-              : "공통 연습으로 미리 볼 수 있습니다."}{" "}
-          {G.seen > 0 && report.pending.length > 0
-            ? "두 날짜의 수행과 단계 확인 전까지는 임시 계획입니다."
-            : ""}
-        </p>
-      </div>
-      <div className="cpCall">
-        <small>
-          {pC(report)}
-          {"　/　가중치 "}
-          {G.weight.toFixed(2)}
-        </small>
-        <h2>
-          {domainNames[index]} {G.units}
-          {"장 "}
-          <small>
-            {"총 "}
-            {G.units * 3}
-            {"활동"}
-          </small>
-        </h2>
-        <p>
-          {skillLabels[h]} {b.length}
-          {"회"}
-          <br />
-          <small>
-            {b.join(", ")}
-            {"주"}
-          </small>
-        </p>
-        <button className="main" onClick={() => navigate("plan", h)}>
-          {b[0]}
-          {"주 "}
-          {skillLabels[h]} <ArrowRightIcon />
-        </button>
-        {next && (
-          <button className="soft" onClick={() => navigate("home")}>
-            {"전체 검사로 돌아가기"}
-          </button>
         )}
       </div>
     </section>

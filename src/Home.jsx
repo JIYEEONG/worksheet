@@ -39,7 +39,7 @@ function Header({ page, go: navigate, example }) {
         <nav>
           {[
             ["home", "인지활동 검사", CirclesThreeIcon, "검사"],
-            ["report", "검사 결과와 추천 학습", ChartBarIcon, "결과·추천"],
+            ["report", "검사 결과", ChartBarIcon, "결과"],
             ["plan", "나의 12주 학습", PathIcon, "12주 학습"],
             ["log", "나의 학습 기록", ClipboardTextIcon, "기록"],
           ].map(([M, G, NavIcon, short]) => (
@@ -84,7 +84,7 @@ function Home({
           <div>
             <h2>오늘의 추천 연습</h2>
             <button className="soft" onClick={() => navigate("report")}>
-              검사 결과와 추천 학습 보기
+              검사 결과 보기
             </button>
           </div>
           <NextAction />

@@ -80,7 +80,7 @@ test("전체 검사 연습을 시작하면 새로고침 후에도 기록 유지"
   expect(saved.progress).toBeTruthy();
 });
 
-test("결과 화면의 1주차 활동과 실제 학습지의 내용이 일치한다", async ({
+test("검사 상세 결과를 확인하고 1주차 활동과 학습지 내용을 비교한다", async ({
   page,
 }) => {
   await page.locator(".try-panel button").first().click();
@@ -88,16 +88,18 @@ test("결과 화면의 1주차 활동과 실제 학습지의 내용이 일치한
   await expect(bars).toHaveCount(6);
   await expect(bars.last()).toContainText("14/16");
   await expect(bars.last()).toContainText("88%");
+  await bars.first().click();
+  await expect(
+    page.getByRole("dialog", { name: "말 이해하고 표현하기 상세 결과" }),
+  ).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await goPlan(page);
   const rows = page.locator(".week-sheet li");
   await expect(rows).toHaveCount(6);
   await expect(rows.first()).toContainText("준비물 고르기");
   await expect(rows.first()).toContainText("쉬움 · 우선 연습");
   const prompts = await rows.locator("p").allInnerTexts();
-  await bars.first().click();
-  await expect(page.locator(".detail-anchor")).toHaveText(
-    "말 이해하고 표현하기 상세 결과",
-  );
-  await expect(page.locator(".detail-anchor")).toBeInViewport();
   for (const slot of [0, 1]) {
     await page.locator(".week-sheet > button").nth(slot).click();
     await expect(page.locator(".paper h3")).toHaveText(
@@ -120,7 +122,8 @@ test("집계할 응답이 없으면 0% 대신 예시임을 표시한다", async 
   await expect(page.locator(".domain-bars button b")).toHaveText(
     Array(6).fill("집계 전"),
   );
-  await expect(page.locator(".recommend")).toContainText("검사 전 활동 예시");
+  await expect(page.locator(".recommend")).toContainText("검사 전이에요");
+  await goPlan(page);
   await expect(page.locator(".week-sheet li")).toHaveCount(6);
 });
 
@@ -152,7 +155,7 @@ test("기억 연습에서 그림을 가리고 다시 본 기록을 유지한다"
   page,
 }) => {
   await page.getByRole("button", { name: "검사 결과 0건" }).click();
-  await page.locator(".domain-bars button").nth(3).click();
+  await skills(page, 3);
   await page.locator("[data-skill=M4] .soft").click();
   await expect(page.locator(".picture-choice")).toHaveCount(0);
   await page.getByText("그림을 봤어요").click();
@@ -181,7 +184,7 @@ test("기억 연습에서 그림을 가리고 다시 본 기록을 유지한다"
 
 test("진행자 활동과 주차별 학습 결과에 맞는 연습", async ({ page }) => {
   await page.locator(".try-panel button").first().click();
-  await page.locator(".domain-bars button").first().click();
+  await skills(page, 0);
   await page.locator("[data-skill=L3] .soft").click();
   await expect(page.getByRole("dialog")).toContainText("생활 도구 이름 말하기");
   await page.getByRole("dialog").getByText("혼자 완료").click();
@@ -206,9 +209,26 @@ test("진행자 활동과 주차별 학습 결과에 맞는 연습", async ({ pa
   );
 });
 
-async function manage(page) {
-  await page.locator(".generator .build").click();
+async function goPlan(page) {
   await page.locator(".nrTop nav button").nth(2).click();
+}
+async function results(page) {
+  await page.locator(".nrTop nav button").nth(1).click();
+}
+async function tab(page, name) {
+  await page
+    .locator(".plan-switch")
+    .getByRole("button", { name, exact: true })
+    .click();
+}
+async function skills(page, index) {
+  await page.locator(".to-plan").click();
+  await page.locator(".volumes button").nth(index).click();
+  await page.locator(".area-practice>summary").click();
+}
+async function manage(page) {
+  await goPlan(page);
+  await page.locator(".generator .build").click();
   await page.locator(".week-panel>.outline").click();
 }
 
@@ -219,11 +239,32 @@ for (const [index, skill, n, title, answer] of [
 ]) {
   test(skill + " 맞춤 배정 · 생성 · 연습과 중단 복귀", async ({ page }) => {
     await page.locator(".try-panel button").nth(index).click();
-    await expect(page.locator(".recommend h1")).toHaveText(skill);
-    await expect(page.locator(".dose")).toContainText("12주 동안 " + n + "회");
+    await expect(page.locator(".dose li strong").first()).toHaveText(skill);
+    await expect(page.locator(".dose li b").first()).toHaveText(
+      "총 " + n + "회",
+    );
+    await expect(page.locator(".advice-heading")).toContainText("12주 기준");
+    await expect(page.locator(".recommend .launch")).toBeInViewport({
+      ratio: 1,
+    });
+    await expect(
+      page.locator(
+        ".generator,.week-grid,.week-sheet,.distribution,.skill-practice",
+      ),
+    ).toHaveCount(0);
+    await page.locator(".to-plan").click();
+    await expect(page.locator(".distribution h2")).toHaveText(
+      "12주 추천 학습량",
+    );
+    await expect(page.locator(".skill-dose > div").first()).toContainText(
+      skill,
+    );
+    await expect(page.locator(".skill-dose > div").first()).toContainText(
+      n + "회",
+    );
+    await tab(page, "주차별 활동");
+    await expect(page.locator(".week-sheet li")).toHaveCount(6);
     await expect(page.locator(".week-sheet li").first()).toContainText(skill);
-    await expect(page.locator(".week-grid article")).toHaveCount(12);
-    await expect(page.locator(".recommend .launch")).toBeInViewport();
     await page.locator(".generator .build").click();
     await expect(page.locator(".steps")).toContainText("1주차부터 " + n + "회");
     await page.locator(".gen-buttons .soft").click();
@@ -238,6 +279,7 @@ for (const [index, skill, n, title, answer] of [
     await preview.getByLabel("학습지 선택").selectOption("1");
     await expect(preview).toContainText("24 / 24");
     await preview.getByRole("button", { name: "닫기", exact: true }).click();
+    await results(page);
     await page.locator(".recommend .launch").click();
     const dialog = page.locator("dialog.linked-practice");
     await expect(dialog.locator("h2")).toHaveText(title);
@@ -255,7 +297,10 @@ for (const [index, skill, n, title, answer] of [
     await dialog.getByText(/다음 활동 ·/).click();
     await expect(dialog.locator("h2")).not.toHaveText(title);
     await dialog.getByRole("button", { name: "닫기", exact: true }).click();
+    await goPlan(page);
     await expect(page.locator("#week-heading")).toContainText("1 / 6개 완료");
+    await tab(page, "전체 일정");
+    await expect(page.locator(".week-grid article")).toHaveCount(12);
     await page
       .locator(".week-grid article")
       .last()
@@ -278,18 +323,24 @@ test("검사 중에는 맞춤 계획이 아닌 예시와 공통 연습만 제공
   await page.locator(".try-panel button").last().click();
   await expect(page.locator(".recommend")).toContainText("확인이 필요해요");
   await expect(page.locator(".dose,.build")).toHaveCount(0);
+  await page.locator(".to-plan").click();
+  await expect(page.locator(".distribution h2")).toHaveText("12주 학습량 예시");
+  await expect(page.locator(".build")).toHaveCount(0);
   await page.locator(".gen-buttons .soft").click();
   await expect(page.locator(".paper")).toContainText("구성 예시");
   await page
     .locator("dialog")
     .getByRole("button", { name: "닫기", exact: true })
     .click();
+  await results(page);
   await page.locator(".recommend .launch").click();
   await page.locator("dialog").getByText("건너뛰기").click();
   await page.locator("dialog").getByText("마치기").click();
+  await goPlan(page);
   await expect(page.locator("#week-heading")).toContainText("0 / 6개 완료");
   await page.locator(".demo-strip select").selectOption("B");
   await expect(page.locator(".recommend")).toContainText("부탁대로");
+  await goPlan(page);
   await expect(page.locator(".generator .build")).toBeVisible();
 });
 
@@ -302,6 +353,7 @@ test("건너뛴 연습은 다음 활동으로 이동하고, 같은 활동의 반
   await dialog.getByText("건너뛰기").click();
   await dialog.getByText("마치기").click();
   await expect(page.locator(".start-area")).toContainText("순서대로 놓기");
+  await goPlan(page);
   await expect(page.locator("#week-heading")).toContainText("0 / 6개 완료");
   await page.locator(".week-sheet .practice-title").first().click();
   await dialog.getByText("우산", { exact: true }).click();
@@ -310,6 +362,7 @@ test("건너뛴 연습은 다음 활동으로 이동하고, 같은 활동의 반
   await dialog.getByText("마치기").click();
   await page.locator(".generator .build").click();
   await expect(page.locator("#week-heading")).toContainText("1 / 6개 완료");
+  await results(page);
   await expect(page.locator(".domain-bars button").last()).toContainText(
     "14/16",
   );
@@ -320,6 +373,7 @@ test("건너뛴 연습은 다음 활동으로 이동하고, 같은 활동의 반
 
 test("아이콘의 동작 이름과 키보드 조작, 문항별 응답 안내", async ({ page }) => {
   await page.locator(".try-panel button").first().click();
+  await goPlan(page);
   const weekly = page.locator(".overview-week");
   await expect(weekly.locator(".sheet-link")).toHaveCount(2);
   await expect(weekly.locator(".practice-title .play-label")).toHaveCount(6);
@@ -359,4 +413,49 @@ test("아이콘의 동작 이름과 키보드 조작, 문항별 응답 안내", 
     const box = await control.boundingBox();
     expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(48);
   }
+});
+
+test("작은 화면에서도 6개 영역과 연습 버튼이 한눈에 보인다", async ({
+  page,
+}) => {
+  await page.locator(".try-panel button").first().click();
+  await page.evaluate(() => document.fonts.ready);
+  for (const id of ["A", "B", "C", "D"]) {
+    await page.locator(".demo-strip select").selectOption(id);
+    await expect(page.locator(".domain-bars button")).toHaveCount(6);
+    if (id === "B")
+      await expect(page.locator(".dose li b")).toHaveText(["총 6회", "총 6회"]);
+    for (const [width, height] of [
+      [390, 844],
+      [320, 640],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      for (const selector of [
+        ".domain-bars button:first-child",
+        ".domain-bars button:last-child",
+        ".recommend .launch",
+        ".to-plan",
+      ]) {
+        await expect(page.locator(selector)).toBeInViewport({ ratio: 1 });
+      }
+    }
+  }
+});
+
+test("추천 횟수와 실제 연습 주차 및 활동이 일치한다", async ({ page }) => {
+  await page.locator(".try-panel button").first().click();
+  await page.locator(".domain-bars button").last().click();
+  await expect(page.getByRole("dialog")).toContainText("장바구니");
+  await page.keyboard.press("Escape");
+  await page.locator(".to-plan").click();
+  const focus = page.locator(".skill-dose > div").first();
+  await expect(focus).toBeInViewport();
+  const weeks = focus.getByRole("button", { name: /주차 준비물 고르기 보기/ });
+  await expect(weeks).toHaveText(["1주", "6주", "9주", "12주"]);
+  await weeks.nth(2).click();
+  await expect(page.locator("#week-heading")).toContainText("9주차");
+  await expect(page.locator(".week-sheet .chosen-item")).toContainText(
+    "준비물 고르기",
+  );
 });

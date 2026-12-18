@@ -1,4 +1,3 @@
-import { SkillPractice } from "./learning/Learning.jsx";
 import React from "react";
 
 import { domainCodes, skillCodes, skillNames } from "./allocation.jsx";
@@ -9,15 +8,9 @@ import {
   evaluateSkill,
 } from "./assessment.jsx";
 import { useLearning } from "./learning/Learning.jsx";
-import { areas } from "./learning/path.js";
-import {
-  Generator,
-  Recommendation,
-  Distribution,
-  Roadmap,
-} from "./learning/Dashboard.jsx";
+import { Recommendation } from "./learning/Dashboard.jsx";
 import { ArrowRightIcon } from "./icons.jsx";
-import { ResultOverview } from "./ResultOverview.jsx";
+import { ResultOverview, AreaDetails } from "./ResultOverview.jsx";
 import { ResultSummary } from "./Worksheets.jsx";
 import { levelLabels, timestamp } from "./session.jsx";
 import { dayLabel } from "./controls.jsx";
@@ -34,13 +27,10 @@ function Results({
     [selectedArea, selectArea] = React.useState(
       domainCodes.indexOf((link || report.target)[0]),
     );
-  const detail = React.useRef(null);
+  const [detailOpen, setDetailOpen] = React.useState(false);
   function showDomain(index) {
     selectArea(index);
-    requestAnimationFrame(() => {
-      detail.current?.focus({ preventScroll: true });
-      detail.current?.scrollIntoView({ block: "start" });
-    });
+    setDetailOpen(true);
   }
   const i = report.obs,
     n = skillCodes.filter(
@@ -91,8 +81,17 @@ function Results({
   }
   return (
     <React.Fragment>
-      <Recommendation navigate={navigate} next={next} demo={demo} />
-      <Generator session={session} save={update} navigate={navigate} />
+      <div className="results-grid">
+        <ResultOverview report={report} onSelect={showDomain} />
+        <Recommendation navigate={navigate} next={next} demo={demo} />
+      </div>
+      {detailOpen && (
+        <AreaDetails
+          report={report}
+          index={selectedArea}
+          close={() => setDetailOpen(false)}
+        />
+      )}
       {report.sim.length > 0 && (
         <div className="nrWarn">
           {"같은 날 미리 본 "}
@@ -102,28 +101,11 @@ function Results({
           }
         </div>
       )}
-      <ResultOverview
-        report={report}
-        selected={selectedArea}
-        onSelect={showDomain}
-        navigate={navigate}
-      />
-      <Distribution navigate={navigate} />
-      <Roadmap navigate={navigate} />
-      <h2 className="detail-anchor" ref={detail} tabIndex={-1}>
-        {areas[domainCodes[selectedArea]]} 상세 결과
-      </h2>
-      <SkillPractice report={report} index={selectedArea} navigate={navigate} />
       <details id="review" className="staff">
         <summary>
-          담당자용 · 검사 근거와 난이도 확인　{n} / {skillCodes.length}개
+          담당자 확인　{n} / {skillCodes.length}개
         </summary>
-        <ResultSummary
-          m={report}
-          idx={selectedArea}
-          go={navigate}
-          next={next}
-        />
+        <ResultSummary m={report} idx={selectedArea} />
         <div className="nrReport">
           <section className="nrBox">
             <h3>{"인지 영역"}</h3>

@@ -92,6 +92,7 @@ function Modal({ title, close, children }) {
     (
       <dialog
         className="nrModal"
+        aria-label={title}
         ref={M}
         onCancel={(G) => {
           (G.preventDefault(), close());

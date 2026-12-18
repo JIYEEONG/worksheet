@@ -133,7 +133,7 @@ export function PracticeLink(props) {
 
 function SkillRow({ result, report, navigate }) {
   const { code, level, need } = result;
-  const plan = usePlan({ code, level, source: "검사 결과" });
+  const plan = usePlan({ code, level, source: "추천 학습량" });
   const sheet = report.sheets.find((s) =>
     s.items.some((item) => item.code === code),
   );

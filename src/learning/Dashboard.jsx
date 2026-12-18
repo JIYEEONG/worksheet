@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { useLearning, PracticeLink } from "./Learning.jsx";
+import { useLearning, PracticeLink, SkillPractice } from "./Learning.jsx";
 import {
   areas,
+  shortAreas,
   labels,
   demos,
   weeksFor,
@@ -11,7 +12,7 @@ import {
 
 import { Preview } from "./Preview.jsx";
 import { buildReport } from "../planning.jsx";
-import { guidance, guided } from "./recommend.js";
+import { guided } from "./recommend.js";
 import {
   BookOpenIcon,
   CalendarBlankIcon,
@@ -84,133 +85,101 @@ export function NextAction({ item, compact = false, sticky = false }) {
   );
 }
 
-function reason(o, r) {
-  const a = r.responses[o.nums[0]],
-    b = r.responses[o.nums[2]];
-  if (o.code === "E1" && a === "우산 / 우비" && b === "모자 / 양산")
-    return "두 가지 일을 준비할 때 첫날은 장바구니, 다음 날은 돗자리가 빠졌어요.";
-  if (o.code === "L1" && a === "점양말" && b === "줄양말")
-    return "두 번 모두 ‘이것 말고’라고 한 물건을 골랐어요.";
-  if (o.code === "M4" && a === "단추 / 바늘" && b === "양초 / 호루라기")
-    return "두 번 모두 처음 본 두 그림 중 하나를 다른 그림과 헷갈렸어요.";
-  return "서로 다른 두 날에 이 활동이 어려웠어요. " + guidance[o.code];
-}
-
 export function Recommendation({ navigate, next, demo }) {
-  const { path, report: r } = useLearning();
+  const { report: r, path } = useLearning();
   const pending = r.pending.length > 0;
-  const focus = path.items.filter((i) => i.need);
-  const first = focus[0] ?? path.items[0];
-  const weeks = weeksFor(r.sheets, first.code);
-  const additional = [...new Set(focus.map((i) => i.code))].slice(1);
-  const active = path.next;
-  const hasStarted =
-    path.completed > 0 ||
-    active.last ||
-    active.activity !== path.items[0].activity;
+  const focus = [
+    ...new Set(path.items.filter((i) => i.need).map((i) => i.code)),
+  ];
+  const first = focus[0];
+  const showNext =
+    path.next.code !== first || path.next.last || path.completed > 0;
   return (
-    <section className={pending ? "recommend pending" : "recommend"}>
-      <div>
-        <b className="kicker">
-          {pending
-            ? "검사 결과와 추천 학습"
-            : focus.length
-              ? "먼저 연습할 부분"
-              : "지금처럼 꾸준히 해요"}
-        </b>
-        <h1>
-          {pending
-            ? r.done.length
-              ? "조금 더 확인이 필요해요"
-              : "검사 전 활동 예시"
-            : focus.length
-              ? labels[first.code]
-              : "여섯 가지를 고르게 연습해요"}
-        </h1>
-        <p>
-          {pending
-            ? next
-              ? "이틀간 검사한 뒤 담당자가 확인해요. 지금은 공통 연습을 할 수 있어요."
-              : "담당자가 응답과 난이도를 확인한 뒤 학습지를 만들 수 있어요."
-            : focus.length
-              ? reason(r.lookup[first.code], r)
-              : "두 날 모두 필수 활동을 혼자 해냈어요. 매주 두 가지 영역을 연습해요."}
-        </p>
-        {!pending && (
-          <div className="dose">
-            <b>
-              <CalendarBlankIcon aria-hidden="true" />
-              12주 동안 {weeks.length}회
-            </b>
-            {!focus.length && labels[first.code]}
-            <span className="week-numbers">{weeks.join(" · ")}주차</span>
-          </div>
-        )}
-        {!pending && additional.length > 0 && (
-          <p className="extra">
-            함께 연습　
-            {additional
-              .slice(0, 2)
-              .map((c) => labels[c] + " " + weeksFor(r.sheets, c).length + "회")
-              .join(", ")}
-            {additional.length > 2
-              ? " 외 " + (additional.length - 2) + "가지"
-              : ""}
-          </p>
-        )}
-        {pending && next && !demo && (
-          <button className="soft" onClick={() => navigate("home")}>
-            {r.done.length ? "검사 이어가기" : "검사하러 가기"}
-          </button>
-        )}
-        {pending && !next && (
-          <button
-            className="soft"
-            onClick={() => {
-              const d = document.querySelector("#review");
-              d.open = true;
-              d.scrollIntoView();
-            }}
-          >
-            담당자 확인하기
-          </button>
+    <section className="recommend" aria-label="추천 학습">
+      <div className="advice">
+        {pending ? (
+          <>
+            <h2>
+              {r.done.length ? "조금 더 확인이 필요해요" : "검사 전이에요"}
+            </h2>
+            <p>
+              {next
+                ? "이틀간의 검사와 담당자 확인 후 추천 학습량이 나와요."
+                : "담당자가 응답과 난이도를 확인하면 추천 학습량이 나와요."}
+            </p>
+            {next && !demo && (
+              <button className="outline" onClick={() => navigate("home")}>
+                {r.done.length ? "검사 이어가기" : "검사 시작하기"}
+              </button>
+            )}
+            {!next && (
+              <button
+                className="outline"
+                onClick={() => {
+                  const d = document.getElementById("review");
+                  d.open = true;
+                  d.scrollIntoView();
+                }}
+              >
+                담당자 확인하기
+              </button>
+            )}
+          </>
+        ) : (
+          <>
+            <div className="advice-heading">
+              <h2>{first ? "먼저 연습할 기능" : "추천 학습"}</h2>
+              <span>
+                <CalendarBlankIcon aria-hidden="true" />
+                12주 기준
+              </span>
+            </div>
+            {first ? (
+              <>
+                <ul className="dose">
+                  {focus.slice(0, 2).map((code) => (
+                    <li key={code}>
+                      <strong>{labels[code]}</strong>
+                      <b>총 {weeksFor(r.sheets, code).length}회</b>
+                    </li>
+                  ))}
+                </ul>
+                {focus.length > 2 && <p>외 {focus.length - 2}가지 기능</p>}
+              </>
+            ) : (
+              <>
+                <strong className="balanced">6개 영역을 고르게 연습해요</strong>
+                <p>매주 2개 영역에서 활동 3개씩, 총 72개예요.</p>
+              </>
+            )}
+          </>
         )}
       </div>
-
-      {!pending && (
-        <div className="calendar">
-          <b>추천 연습 주차</b>
-          <div>
-            {Array.from({ length: 12 }, (_, i) => (
-              <button
-                key={i}
-                disabled={!weeks.includes(i + 1)}
-                onClick={() => navigate("plan", first.code, i + 1)}
-                aria-label={i + 1 + "주차 " + labels[first.code]}
-              >
-                {i + 1}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
       <div className="start-area">
-        <span>
-          {pending
-            ? "공통 연습"
-            : path.completed === 72
-              ? "모든 활동을 마쳤어요"
-              : hasStarted
-                ? "이어서 할 연습"
-                : "오늘의 첫 연습"}
-        </span>
-        <NextAction sticky />
+        {!pending && showNext && (
+          <span>
+            {path.completed === 72 ? "다시 연습" : "다음 연습"} ·{" "}
+            {labels[path.next.code]}
+          </span>
+        )}
+        {pending ? (
+          <PracticeLink {...path.next} primary action="공통 연습하기" />
+        ) : (
+          <NextAction compact />
+        )}
+        <button
+          className="to-plan"
+          onClick={() => navigate("plan", "", null, "volume")}
+        >
+          {pending ? "학습량 예시 보기" : "추천 학습량 보기"}
+          <CaretRightIcon aria-hidden="true" />
+        </button>
       </div>
     </section>
   );
 }
 
-export function Generator({ session, save, navigate, plan = false, week = 1 }) {
+export function Generator({ session, save, week = 1 }) {
   const { report: r, path } = useLearning();
   const [preview, show] = useState(null);
   const [error, fail] = useState(false);
@@ -255,7 +224,7 @@ export function Generator({ session, save, navigate, plan = false, week = 1 }) {
               ? "맞춤 학습지 완성"
               : r.pending.length
                 ? "학습지 자동 구성 예시"
-                : "검사 결과로 만든 학습 계획"}
+                : "맞춤 학습지"}
           </h2>
           {r.pending.length > 0 && <p>검사와 담당자 확인 후 만들 수 있어요.</p>}
           <ul className="sheet-totals">
@@ -282,12 +251,6 @@ export function Generator({ session, save, navigate, plan = false, week = 1 }) {
             <button className="main build" onClick={create}>
               <NotePencilIcon aria-hidden="true" />
               학습지 자동 만들기
-            </button>
-          )}
-          {!plan && (
-            <button className="outline" onClick={() => navigate("plan")}>
-              <CalendarBlankIcon aria-hidden="true" />
-              12주 계획 보기
             </button>
           )}
         </div>
@@ -343,28 +306,39 @@ export function Generator({ session, save, navigate, plan = false, week = 1 }) {
 
 export function Distribution({ navigate }) {
   const { report: r, path } = useLearning();
-  const [chosen, pick] = useState(r.sheets[0].area);
+  const [chosen, pick] = useState(
+    () => path.items.find((i) => i.need)?.code[0] ?? r.sheets[0].area,
+  );
   const cells = path.items.filter((i) => i.code[0] === chosen);
   const pending = !!r.pending.length;
   return (
     <section className="distribution panel">
       <h2>
-        <ChartBarIcon aria-hidden="true" /> 12주 영역별 학습량
-        {pending ? " · 예시" : ""}
+        <ChartBarIcon aria-hidden="true" />{" "}
+        {pending ? "12주 학습량 예시" : "12주 추천 학습량"}
       </h2>
       <div className="dist-body">
         <div className="volumes">
           <h3>
-            <CardsIcon aria-hidden="true" /> 학습지 수
+            <CardsIcon aria-hidden="true" /> 주 2장 · 총 24장 · 활동 72개
           </h3>
           {r.area.map(({ a, units }) => (
             <button
               key={a}
               aria-pressed={chosen === a}
+              aria-label={areas[a] + " 학습지 " + units + "장"}
               aria-controls="area-schedule"
-              onClick={() => pick(a)}
+              onClick={() => {
+                pick(a);
+                requestAnimationFrame(() =>
+                  document
+                    .getElementById("area-schedule")
+                    ?.scrollIntoView({ block: "nearest" }),
+                );
+              }}
             >
-              <span>{areas[a]}</span>
+              <span className="full-domain">{areas[a]}</span>
+              <span className="short-domain">{shortAreas[a]}</span>
               <i>
                 <i
                   style={{
@@ -414,11 +388,19 @@ export function Distribution({ navigate }) {
           })}
         </div>
       </div>
+      <details className="area-practice" key={chosen}>
+        <summary>{areas[chosen]} · 기능별 연습</summary>
+        <SkillPractice
+          report={r}
+          index={r.area.findIndex((a) => a.a === chosen)}
+          navigate={navigate}
+        />
+      </details>
     </section>
   );
 }
 
-export function Roadmap({ navigate, choose, selected }) {
+export function Roadmap({ choose, selected }) {
   const { path, report } = useLearning();
   const [preview, show] = useState(null);
   return (
@@ -452,9 +434,7 @@ export function Roadmap({ navigate, choose, selected }) {
                     .join(", ")
                 }
                 aria-pressed={week === selected}
-                onClick={() =>
-                  choose ? choose(week) : navigate("plan", items[0].code, week)
-                }
+                onClick={() => choose(week)}
               >
                 <span>
                   {week}주차
@@ -511,7 +491,7 @@ export function Progress({ navigate }) {
         <h2>아직 연습 기록이 없어요</h2>
         <p>검사 결과를 보거나 공통 활동을 먼저 연습해 보세요.</p>
         <button className="soft" onClick={() => navigate("report")}>
-          추천 학습 보기
+          검사 결과 보기
         </button>
       </section>
     );

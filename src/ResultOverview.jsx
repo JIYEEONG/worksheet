@@ -1,7 +1,8 @@
 import { PracticeLink } from "./learning/Learning.jsx";
 import React from "react";
-import { areas, levels, labels } from "./learning/path.js";
+import { areas, shortAreas, levels, labels } from "./learning/path.js";
 import { useLearning } from "./learning/Learning.jsx";
+import { Modal } from "./controls.jsx";
 import { Preview } from "./learning/Preview.jsx";
 
 import {
@@ -13,13 +14,28 @@ import {
 
 import "./overview.css";
 
-function DomainChart({ areas: stats, selected, onSelect }) {
+export function ResultOverview({ report, onSelect }) {
+  const stats = report.area;
+  const correct = stats.reduce((sum, a) => sum + a.matched, 0);
+  const answered = stats.reduce((sum, a) => sum + a.good, 0);
   return (
     <section className="overview-chart" aria-labelledby="domain-heading">
-      <h2 id="domain-heading">
-        <ChartBarIcon aria-hidden="true" /> 영역별 검사 결과
-      </h2>
-      <p>맞힌 수 / 혼자 답한 문항 수</p>
+      <header>
+        <h1 id="domain-heading">
+          <ChartBarIcon aria-hidden="true" />
+          검사 결과
+        </h1>
+        <div className="test-total">
+          {answered ? (
+            <>
+              <strong>{correct}</strong> / {answered}문항
+            </>
+          ) : (
+            "집계 전"
+          )}
+        </div>
+      </header>
+      <p>혼자 답한 문항 중 맞힌 수와 비율</p>
       <div className="domain-bars">
         {stats.map(({ a, matched, good, f }, index) => {
           const rate = good ? Math.round((100 * matched) / good) : null;
@@ -27,11 +43,11 @@ function DomainChart({ areas: stats, selected, onSelect }) {
             <button
               key={a}
               type="button"
-              aria-pressed={selected === index}
-              className={f ? "priority" : ""}
+              aria-haspopup="dialog"
+              className={f && !report.pending.length ? "priority" : ""}
               aria-label={
                 areas[a] +
-                (f ? " 더 연습해요" : "") +
+                (f && !report.pending.length ? " 우선 연습" : "") +
                 (good
                   ? ` ${good}문항 중 ${matched}문항 충족, ${rate}%`
                   : " 집계 전") +
@@ -39,7 +55,10 @@ function DomainChart({ areas: stats, selected, onSelect }) {
               }
               onClick={() => onSelect(index)}
             >
-              <strong>{areas[a]}</strong>
+              <strong>
+                <span className="full-domain">{areas[a]}</span>
+                <span className="short-domain">{shortAreas[a]}</span>
+              </strong>
               <span className="score-track" aria-hidden="true">
                 <span style={{ width: (rate ?? 0) + "%" }} />
               </span>
@@ -141,20 +160,59 @@ export function WeekActivities({ week = 1, current = "" }) {
   );
 }
 
-export function ResultOverview({ report, selected, onSelect }) {
+function reason(o, r) {
+  const a = r.responses[o.nums[0]],
+    b = r.responses[o.nums[2]];
+  if (o.code === "E1" && a === "우산 / 우비" && b === "모자 / 양산")
+    return "두 가지 일을 준비할 때 첫날은 장바구니, 다음 날은 돗자리가 빠졌어요.";
+  if (o.code === "L1" && a === "점양말" && b === "줄양말")
+    return "두 번 모두 ‘이것 말고’라고 한 물건을 골랐어요.";
+  if (o.code === "M4" && a === "단추 / 바늘" && b === "양초 / 호루라기")
+    return "두 번 모두 처음 본 두 그림 중 하나를 다른 그림과 헷갈렸어요.";
+  return null;
+}
+
+export function AreaDetails({ report, index, close }) {
+  const area = report.area[index];
+  const skills = report.obs.filter((o) => o.code[0] === area.a);
   return (
-    <div className="result-overview">
-      <div className="overview-grid">
-        <DomainChart
-          areas={report.area.map((a) => ({
-            ...a,
-            f: !report.pending.length && a.f,
-          }))}
-          selected={selected}
-          onSelect={onSelect}
-        />
-        <WeekActivities />
+    <Modal title={areas[area.a] + " 상세 결과"} close={close}>
+      <div className="area-details">
+        <p>
+          {area.good
+            ? "혼자 답한 " +
+              area.good +
+              "문항 중 " +
+              area.matched +
+              "문항을 맞혔어요."
+            : "아직 집계할 응답이 없어요."}
+        </p>
+        <ul>
+          {skills.map((o) => (
+            <li key={o.code}>
+              <strong>{labels[o.code]}</strong>
+              <span>
+                {o.good
+                  ? o.pass + " / " + o.good + "문항"
+                  : o.valid.length
+                    ? "확인 필요"
+                    : "검사 전"}
+              </span>
+            </li>
+          ))}
+        </ul>
+        {skills
+          .filter((o) => o.focus)
+          .map((o) => {
+            const text = reason(o, report);
+            return text && <p key={o.code}>{text}</p>;
+          })}
+        {area.seen > area.good && (
+          <p>
+            도움받거나 건너뛴 문항과 확인이 필요한 응답은 집계에서 제외해요.
+          </p>
+        )}
       </div>
-    </div>
+    </Modal>
   );
 }

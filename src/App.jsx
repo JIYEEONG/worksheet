@@ -49,6 +49,7 @@ function Workspace({ demo, change: changeDemo }) {
     [dialog, setDialog] = React.useState(""),
     [error, setError] = React.useState(""),
     [lastBlock, setLastBlock] = React.useState(null),
+    [planView, setPlanView] = React.useState("week"),
     [week, setWeek] = React.useState(null),
     latest = React.useRef(session),
     [skill, setSkill] = React.useState(""),
@@ -129,12 +130,13 @@ function Workspace({ demo, change: changeDemo }) {
     }
     return ((latest.current = CA), setSession(CA), true);
   }
-  function navigate(L, u = "", $ = null) {
+  function navigate(L, u = "", $ = null, view = "week") {
     if (demo && L === "home") {
       if (session.practice?.length || session.snapshot) setDialog("exitDemo");
       else changeDemo(false);
       return;
     }
+    setPlanView(view);
     (setWeek($),
       setSkill(u),
       stopSpeech(),
@@ -272,6 +274,8 @@ function Workspace({ demo, change: changeDemo }) {
                   navigate={navigate}
                   link={skill}
                   initial={week}
+                  view={planView}
+                  setView={setPlanView}
                 />
               ) : page === "manage" ? (
                 <Worksheets

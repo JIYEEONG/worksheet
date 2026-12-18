@@ -56,6 +56,14 @@ export function createDemo(person) {
   return d;
 }
 
+export const shortAreas = {
+  L: "말과 이해",
+  S: "위치와 방향",
+  O: "시간과 장소",
+  M: "기억하기",
+  A: "집중하기",
+  E: "계획과 순서",
+};
 export const areas = {
   L: "말 이해하고 표현하기",
   S: "위치와 방향 찾기",
