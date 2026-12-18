@@ -49,6 +49,8 @@
 
 ## 더 살펴보기
 
+[JIYEEONG의 프로젝트 소개](docs/profile/README.md)에서 이번 프로젝트의 기획 과제와 작업 범위를 한눈에 볼 수 있습니다.
+
 - [서비스 기획과 UX](docs/SERVICE.md) — 학습자·보호자·담당자의 질문, 화면 설계, 검증과 다음 과제
 - [교육 설계와 추천 규칙](docs/EDUCATION.md) — 6개 영역, 가상 사례 A–D, 개인별 학습량과 난이도
 - [개발과 실행](docs/DEVELOPMENT.md) — React와 Vite, 브라우저 저장 구조, 테스트와 GitHub Pages 배포
