@@ -90,7 +90,7 @@ test("검사 상세 결과를 확인하고 1주차 활동과 학습지 내용을
   await expect(bars.last()).toContainText("88%");
   await bars.first().click();
   await expect(
-    page.getByRole("dialog", { name: "말 이해하고 표현하기 상세 결과" }),
+    page.getByRole("dialog", { name: "언어 상세 결과" }),
   ).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
@@ -144,6 +144,10 @@ test("결과별 맞춤 연습, 오답 재시도, 다음 문제와 기록 분리"
   await dialog.getByRole("button", { name: "닫기", exact: true }).click();
   await expect(score).toContainText("14/16");
   await page.locator(".nrTop nav button").last().click();
+  await expect(page.locator(".practice-history .domain-tag")).toHaveText([
+    "집행기능",
+    "집행기능",
+  ]);
   await expect(page.locator(".practice-history")).toContainText("도움 후 완료");
   await page.getByText("사례 종료").click();
   expect(
@@ -187,6 +191,7 @@ test("진행자 활동과 주차별 학습 결과에 맞는 연습", async ({ pa
   await skills(page, 0);
   await page.locator("[data-skill=L3] .soft").click();
   await expect(page.getByRole("dialog")).toContainText("생활 도구 이름 말하기");
+  await expect(page.locator(".practice-name .domain-tag")).toHaveText("언어");
   await page.getByRole("dialog").getByText("혼자 완료").click();
   await page.getByRole("dialog").getByText("마치기").click();
   await manage(page);
@@ -239,6 +244,10 @@ for (const [index, skill, n, title, answer] of [
 ]) {
   test(skill + " 맞춤 배정 · 생성 · 연습과 중단 복귀", async ({ page }) => {
     await page.locator(".try-panel button").nth(index).click();
+    const domain = ["집행기능", "언어", "기억력"][index];
+    await expect(page.locator(".dose li .domain-tag").first()).toHaveText(
+      domain,
+    );
     await expect(page.locator(".dose li strong").first()).toHaveText(skill);
     await expect(page.locator(".dose li b").first()).toHaveText(
       "총 " + n + "회",
@@ -256,6 +265,9 @@ for (const [index, skill, n, title, answer] of [
     await expect(page.locator(".distribution h2")).toHaveText(
       "12주 추천 학습량",
     );
+    await expect(page.locator(".skill-dose .domain-tag").first()).toHaveText(
+      domain,
+    );
     await expect(page.locator(".skill-dose > div").first()).toContainText(
       skill,
     );
@@ -271,6 +283,11 @@ for (const [index, skill, n, title, answer] of [
     const preview = page.locator(".paper-preview");
     await expect(preview.locator(".answer-line")).toHaveCount(3);
     await expect(preview.locator(".paper")).toContainText(skill);
+    await expect(preview.locator(".paper .domain-tag")).toHaveText([
+      domain,
+      domain,
+      domain,
+    ]);
     await preview.getByText("진행자용").click();
     await expect(preview.locator(".answer-key")).toHaveCount(3);
     await preview.getByText("담당자용").click();
@@ -282,6 +299,9 @@ for (const [index, skill, n, title, answer] of [
     await results(page);
     await page.locator(".recommend .launch").click();
     const dialog = page.locator("dialog.linked-practice");
+    await expect(dialog.locator(".practice-name .domain-tag")).toHaveText(
+      domain,
+    );
     await expect(dialog.locator("h2")).toHaveText(title);
     if (index === 2) await dialog.getByText("그림을 봤어요").click();
     await dialog.getByRole("button", { name: "닫기", exact: true }).click();
@@ -458,4 +478,56 @@ test("추천 횟수와 실제 연습 주차 및 활동이 일치한다", async (
   await expect(page.locator(".week-sheet .chosen-item")).toContainText(
     "준비물 고르기",
   );
+});
+
+test("검사 결과와 12주 72개 활동이 같은 6개 인지 영역을 표시한다", async ({
+  page,
+}) => {
+  const domains = [
+    "언어",
+    "시공간 지각력",
+    "지남력",
+    "기억력",
+    "주의력",
+    "집행기능",
+  ];
+  await page.locator(".try-panel button").first().click();
+  const chart = page.locator(".domain-bars button");
+  for (const [index, domain] of domains.entries()) {
+    await expect(chart.nth(index)).toHaveAccessibleName(
+      new RegExp("^" + domain + " · "),
+    );
+    await chart.nth(index).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toHaveAccessibleName(domain + " 상세 결과");
+    const tags = dialog.locator(".area-details .domain-tag");
+    await expect(tags.first()).toBeVisible();
+    expect(new Set(await tags.allTextContents())).toEqual(new Set([domain]));
+    await page.keyboard.press("Escape");
+  }
+  await goPlan(page);
+  await tab(page, "전체 일정");
+  const tags = page.locator(".choose-week .domain-tag");
+  await expect(tags).toHaveCount(24);
+  const planned = await tags.allTextContents();
+  expect(new Set(planned)).toEqual(new Set(domains));
+  await tab(page, "주차별 활동");
+  for (let w = 1; w <= 12; w++) {
+    await page.getByLabel("연습 주차").selectOption(String(w));
+    const sheets = page.locator(".week-sheet");
+    for (let j = 0; j < 2; j++) {
+      const area = planned[2 * (w - 1) + j];
+      await expect(
+        sheets.nth(j).locator(".practice-title .domain-tag"),
+      ).toHaveText([area, area, area]);
+      await expect(
+        sheets.nth(j).locator("button").first(),
+      ).toHaveAccessibleName(new RegExp(area));
+    }
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+    ).toBe(true);
+  }
 });

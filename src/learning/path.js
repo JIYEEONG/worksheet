@@ -56,14 +56,16 @@ export function createDemo(person) {
   return d;
 }
 
-export const shortAreas = {
-  L: "말과 이해",
-  S: "위치와 방향",
-  O: "시간과 장소",
-  M: "기억하기",
-  A: "집중하기",
-  E: "계획과 순서",
+// A sheet carries its area letter, while each activity has a skill code such as L2.
+const domainLabels = {
+  L: "언어",
+  S: "시공간 지각력",
+  O: "지남력",
+  M: "기억력",
+  A: "주의력",
+  E: "집행기능",
 };
+export const domainLabel = (code) => domainLabels[code?.[0]];
 export const areas = {
   L: "말 이해하고 표현하기",
   S: "위치와 방향 찾기",

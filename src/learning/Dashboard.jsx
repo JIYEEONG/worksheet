@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useLearning, PracticeLink, SkillPractice } from "./Learning.jsx";
 import {
   areas,
-  shortAreas,
+  domainLabel,
   labels,
   demos,
   weeksFor,
@@ -10,6 +10,7 @@ import {
   checkPlan,
 } from "./path.js";
 
+import { DomainTag } from "./DomainTag.jsx";
 import { Preview } from "./Preview.jsx";
 import { buildReport } from "../planning.jsx";
 import { guided } from "./recommend.js";
@@ -76,7 +77,7 @@ export function NextAction({ item, compact = false, sticky = false }) {
       {!compact && (
         <span>
           {target.activity ? target.week + "주차 · " : "공통 예시 · "}
-          {labels[target.code]}
+          <DomainTag code={target.code} /> {labels[target.code]}
           {guided[target.code] ? " · 진행자와 함께" : ""}
         </span>
       )}
@@ -139,6 +140,7 @@ export function Recommendation({ navigate, next, demo }) {
                 <ul className="dose">
                   {focus.slice(0, 2).map((code) => (
                     <li key={code}>
+                      <DomainTag code={code} />
                       <strong>{labels[code]}</strong>
                       <b>총 {weeksFor(r.sheets, code).length}회</b>
                     </li>
@@ -159,7 +161,7 @@ export function Recommendation({ navigate, next, demo }) {
         {!pending && showNext && (
           <span>
             {path.completed === 72 ? "다시 연습" : "다음 연습"} ·{" "}
-            {labels[path.next.code]}
+            <DomainTag code={path.next.code} /> {labels[path.next.code]}
           </span>
         )}
         {pending ? (
@@ -275,7 +277,7 @@ export function Generator({ session, save, week = 1 }) {
             </li>
             <li>
               <b>
-                <CalendarBlankIcon aria-hidden="true" /> {labels[code]}
+                <DomainTag code={code} /> {labels[code]}
               </b>
               일반 구성　{typical[0]}주차부터 {typical.length}회<br />내
               학습지　{personal[0]}주차부터 {personal.length}회
@@ -326,7 +328,9 @@ export function Distribution({ navigate }) {
             <button
               key={a}
               aria-pressed={chosen === a}
-              aria-label={areas[a] + " 학습지 " + units + "장"}
+              aria-label={
+                domainLabel(a) + " · " + areas[a] + " 학습지 " + units + "장"
+              }
               aria-controls="area-schedule"
               onClick={() => {
                 pick(a);
@@ -337,8 +341,10 @@ export function Distribution({ navigate }) {
                 );
               }}
             >
-              <span className="full-domain">{areas[a]}</span>
-              <span className="short-domain">{shortAreas[a]}</span>
+              <span>
+                {domainLabel(a)}
+                <span className="domain-caption">{areas[a]}</span>
+              </span>
               <i>
                 <i
                   style={{
@@ -368,7 +374,7 @@ export function Distribution({ navigate }) {
                 <div>
                   <b>
                     {!pending && item.need ? "우선 연습 · " : ""}
-                    {labels[code]}　{w.length}회
+                    <DomainTag code={code} /> {labels[code]}　{w.length}회
                   </b>
                   <div>
                     {w.map((n) => (
@@ -430,7 +436,7 @@ export function Roadmap({ choose, selected }) {
                   "개 완료 · " +
                   report.sheets
                     .slice(j * 2, j * 2 + 2)
-                    .map((s) => areas[s.area])
+                    .map((s) => domainLabel(s.area) + " " + s.title)
                     .join(", ")
                 }
                 aria-pressed={week === selected}
@@ -456,8 +462,8 @@ export function Roadmap({ choose, selected }) {
                 </span>
                 {report.sheets.slice(j * 2, j * 2 + 2).map((s) => (
                   <span key={s.slot}>
-                    <b>{areas[s.area]}</b>
-                    <small>{s.title}</small>
+                    <DomainTag code={s.area} /> <b>{s.title}</b>
+                    <small>{areas[s.area]}</small>
                   </span>
                 ))}
               </button>
@@ -505,7 +511,7 @@ export function Progress({ navigate }) {
             const items = path.items.filter((i) => i.code[0] === a);
             return (
               <span key={a}>
-                {areas[a]}{" "}
+                {domainLabel(a)}{" "}
                 <b>
                   {items.filter((i) => i.finished).length} / {items.length}
                 </b>

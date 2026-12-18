@@ -1,3 +1,4 @@
+import { DomainTag } from "./learning/DomainTag.jsx";
 import { PracticeLink } from "./learning/Learning.jsx";
 import referenceImages from "./data/referenceImages.json";
 import React from "react";
@@ -278,7 +279,7 @@ function WorksheetItem({
           {"0"}
           {num}
           {"　"}
-          {activity.name}
+          <DomainTag code={activity.code} /> {activity.name}
         </b>
         <small>
           {activity.need ? "중점 연습　/　" : ""}

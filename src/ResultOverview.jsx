@@ -1,6 +1,7 @@
+import { DomainTag } from "./learning/DomainTag.jsx";
 import { PracticeLink } from "./learning/Learning.jsx";
 import React from "react";
-import { areas, shortAreas, levels, labels } from "./learning/path.js";
+import { areas, domainLabel, levels, labels } from "./learning/path.js";
 import { useLearning } from "./learning/Learning.jsx";
 import { Modal } from "./controls.jsx";
 import { Preview } from "./learning/Preview.jsx";
@@ -46,6 +47,8 @@ export function ResultOverview({ report, onSelect }) {
               aria-haspopup="dialog"
               className={f && !report.pending.length ? "priority" : ""}
               aria-label={
+                domainLabel(a) +
+                " · " +
                 areas[a] +
                 (f && !report.pending.length ? " 우선 연습" : "") +
                 (good
@@ -56,8 +59,8 @@ export function ResultOverview({ report, onSelect }) {
               onClick={() => onSelect(index)}
             >
               <strong>
-                <span className="full-domain">{areas[a]}</span>
-                <span className="short-domain">{shortAreas[a]}</span>
+                {domainLabel(a)}
+                <span className="domain-caption">{areas[a]}</span>
               </strong>
               <span className="score-track" aria-hidden="true">
                 <span style={{ width: (rate ?? 0) + "%" }} />
@@ -97,12 +100,19 @@ export function WeekActivities({ week = 1, current = "" }) {
                 type="button"
                 onClick={() => show((week - 1) * 2 + slot - 1)}
                 aria-label={
-                  week + "주차 " + slot + "장 " + title + " 학습지 미리보기"
+                  week +
+                  "주차 " +
+                  slot +
+                  "장 " +
+                  domainLabel(area) +
+                  " " +
+                  title +
+                  " 학습지 미리보기"
                 }
               >
                 <span>
                   <small>
-                    {slot}장 · {areas[area]}
+                    {slot}장 · {domainLabel(area)} · {areas[area]}
                   </small>
                   {title}
                 </span>
@@ -176,8 +186,9 @@ export function AreaDetails({ report, index, close }) {
   const area = report.area[index];
   const skills = report.obs.filter((o) => o.code[0] === area.a);
   return (
-    <Modal title={areas[area.a] + " 상세 결과"} close={close}>
+    <Modal title={domainLabel(area.a) + " 상세 결과"} close={close}>
       <div className="area-details">
+        <strong>{areas[area.a]}</strong>
         <p>
           {area.good
             ? "혼자 답한 " +
@@ -190,7 +201,9 @@ export function AreaDetails({ report, index, close }) {
         <ul>
           {skills.map((o) => (
             <li key={o.code}>
-              <strong>{labels[o.code]}</strong>
+              <strong>
+                <DomainTag code={o.code} /> {labels[o.code]}
+              </strong>
               <span>
                 {o.good
                   ? o.pass + " / " + o.good + "문항"

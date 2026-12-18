@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useRef, useState } from "react";
-import { labels as skillNames, schedule } from "./path.js";
+import { DomainTag } from "./DomainTag.jsx";
+import { domainLabel, labels as skillNames, schedule } from "./path.js";
 import { speak, stopSpeech, CloseButton } from "../controls.jsx";
 import {
   BookOpenIcon,
@@ -73,6 +74,8 @@ export function PracticeLink(props) {
             : props.action +
               " · " +
               (props.activity ? props.week + "주차 " : "") +
+              domainLabel(props.code) +
+              " · " +
               skillNames[props.code]
         }
         onClick={plan.start}
@@ -85,7 +88,9 @@ export function PracticeLink(props) {
     return (
       <button type="button" className="practice-title" onClick={plan.start}>
         <span className="activity-label">
-          <strong>{props.title}</strong>
+          <strong>
+            <DomainTag code={props.code} /> {props.title}
+          </strong>
           {props.children}
         </span>
         <span className="play-label">
@@ -160,7 +165,7 @@ function SkillRow({ result, report, navigate }) {
           <span className={need === 1 ? "emphasis" : ""}>
             <Badge aria-hidden="true" weight="bold" /> {tag}
           </span>
-          {skillNames[code]}
+          <DomainTag code={code} /> {skillNames[code]}
         </strong>
         <p>
           {reason} {guidance[code]}
@@ -234,7 +239,7 @@ export function PracticeHistory() {
         <div key={r.at + "-" + i}>
           <div>
             <strong>
-              {skillNames[r.skill]} · {r.title}
+              <DomainTag code={r.skill} /> {skillNames[r.skill]} · {r.title}
             </strong>
             <p>
               {r.source} · {new Date(r.at).toLocaleDateString("ko-KR")} ·{" "}
@@ -416,7 +421,7 @@ function Round({
         <div className="practice-meta">
           <span>
             {plan.activity ? plan.source + " · " : ""}
-            {q.area} · {stages[q.level]}
+            {stages[q.level]}
             {label}
           </span>
           {plan.choices.length > 1 && !saved && first === null && (
@@ -437,7 +442,10 @@ function Round({
         </div>
       )}
       <div className="prompt-heading">
-        <h2>{title}</h2>
+        <div className="practice-name">
+          <DomainTag code={plan.code} />
+          <h2>{title}</h2>
+        </div>
         {q && !saved && (
           <button
             className="soft listen"

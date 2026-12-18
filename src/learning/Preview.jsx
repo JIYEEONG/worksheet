@@ -8,7 +8,8 @@ import {
   PathIcon,
   CirclesThreeIcon,
 } from "../icons.jsx";
-import { areas, labels, levels, weeksFor } from "./path.js";
+import { DomainTag } from "./DomainTag.jsx";
+import { areas, domainLabel, labels, levels, weeksFor } from "./path.js";
 import { Illustration, hasIllustration } from "../Illustrations.jsx";
 import { questionsByNumber } from "../assessment.jsx";
 import { useLearning } from "./Learning.jsx";
@@ -155,7 +156,7 @@ export function Preview({ start, close }) {
       <article className="paper">
         <b>
           {report.pending.length ? "구성 예시" : "맞춤 학습지"}　·　{sheet.week}
-          주차 {sheet.slot}장　/　{areas[sheet.area]}
+          주차 {sheet.slot}장 · {domainLabel(sheet.area)} · {areas[sheet.area]}
         </b>
         <h2>{sheet.title}</h2>
         {role === 0 && sheet.items.some((i) => i.setup) && (
@@ -166,7 +167,8 @@ export function Preview({ start, close }) {
           return (
             <section key={i.id}>
               <b>
-                0{j + 1}　{labels[i.code]} · {levels[i.level]}
+                0{j + 1}　<DomainTag code={i.code} /> {labels[i.code]} ·{" "}
+                {levels[i.level]}
               </b>
               <h3>{i.prompt}</h3>
               {role !== 2 && <Content view={i.view} />}
