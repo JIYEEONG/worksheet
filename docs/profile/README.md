@@ -4,7 +4,12 @@
 
 ## 대표 프로젝트 · 케어포 놀이마당
 
-[![케어포 놀이마당. 검사 결과에서 오늘의 연습까지, 6개 영역과 12주간의 맞춤 학습](https://raw.githubusercontent.com/JIYEEONG/worksheet/main/docs/images/banner.png)](https://github.com/JIYEEONG/worksheet#readme)
+<a href="https://jiyeeong.github.io/worksheet/">
+  <picture>
+    <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/JIYEEONG/worksheet/main/docs/images/uxui/after.png">
+    <img src="../images/service/overview.png" alt="케어포 놀이마당 검사 결과 화면. 가상 사례 A의 인지 영역 6개, 집행기능 준비물 고르기 총 4회와 지금 연습하기 버튼. 누르면 서비스가 열립니다.">
+  </picture>
+</a>
 
 **인지활동 검사를 마친 어르신은 무엇부터 연습하면 좋을까요?**
 
